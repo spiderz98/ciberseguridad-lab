@@ -11,7 +11,7 @@
 - Primer DNS: No. 1 | 10.0.2.15 -> 1.1.1.1
 - IPv4 con Info TCP (6): 3365 paquetes | primer No.: 5
 - Nota: 
- - Proxima Sesión (16:00hs), primer paso: cd /ciberseguridad-lab && git pull && python3 --version
+  - Proxima Sesión (16:00hs), primer paso: cd `/ciberseguridad-lab && git pull && python3 --version`
 
 ### Tarde (Python)
 - Python: 3.13.11 | Ruta: /usr/bin/python3
