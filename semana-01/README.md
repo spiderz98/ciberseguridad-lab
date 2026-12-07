@@ -18,7 +18,7 @@
 - lun_01_print.py: 4 líneas de salida
 - lun_02_variables.py: tipos impresos: interfaz, ip_vm, gateway = str / paquetes, duracion_s = int / captura guardada = bool
 - Líneas por script: lun_01_print.py: 6 / lun_02_variables.py: 14
-- Nota
+- Nota:
   - Mañana 10:00, primer paso: `cd /ciberseguridad-lab && git pull && wireshark &`
 
 
