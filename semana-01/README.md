@@ -33,6 +33,11 @@
 - Nota: 
   - Próxima sesión (16:00), primer paso: `cd /ciberseguridad-lab && git pull && python3 --version`
 
-
+### Tarde (Python: tips y conversión)
+- Ej 1: <class 'str'> <class 'int'> - 4992 | Ej. 2: puerto 53 - <class 'str'> | Ej. 3: 0.75 <class 'float'> - 0 | Ej. 4: False True False True - 1 0
+- Ej. 5, último renglón del error: ValueError: invalid literal for int() with base 10: '12a'
+- mar_01_tipos.py: 26 líneas
+- Nota:
+  - Mañana 10:00, primer paso: `cd /ciberseguridad-lab && git pull && wireshark &`
 
 

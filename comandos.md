@@ -32,6 +32,10 @@ python3 --version # solo muestra la versión de python3
 which python3 # muestra donde se ubica el directorio de python3
 python3 <archivo>.py # ejecuta un script de python3
 type(variable) # muestra de que tipo es la variable
+int(paquetes_txt) # convierte el texto ["4911"] en el entero `4911` 
+str(puerto) # convierte el entero `53` en el texto "53"
+float("0.75") # convierte texto (o un entero) en un número decimal
+bool(0) # convierte un valor en `True` o `False` según su "veracidad" (truthness). Los valores vacíos ("", [], None) se los considera falsos
 ```
 ## Git
 ```bash
