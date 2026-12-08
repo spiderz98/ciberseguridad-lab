@@ -21,4 +21,18 @@
 - Nota:
   - Mañana 10:00, primer paso: `cd /ciberseguridad-lab && git pull && wireshark &`
 
+## Martes
+### Mañana (Wireshark: filtros)
+- dig: 9.20.18-1-Debian
+- A1 mar-dns-solo.pcapng (capture filter `port 53`): Packets 12 | Elapsed 00:00:28 | Length 1,796 Bytes
+- A1 paquete 1: Src 10.0.2.15 | Dst 1.1.1.1 | Src port 46529 | Dst port 53 | Info: Standard query 0x7bd6 A kali.org OPT
+- A1 protocolos en la columna Protocol: DNS
+- A2 mar-host.pcapng (capture filter `host DNS`): Packets 4 | `!dns` Displayed 0
+- B mar-completa.pcapng (sin capture filter): Packets 3686 | Elapsed 00:01:10 | Length 3,130 kB
+- B filtros (Displayed): dns 244 | udp.port == 53 244 | ip.addr == 1.1.1.1 244 | ip.addr == 10.0.2.15 3642 | tcp.port == 443 1729 | tcp.port == 80 69 | dns && ip.addr == 1.1.1.1 244
+- Nota: 
+  - Próxima sesión (16:00), primer paso: `cd /ciberseguridad-lab && git pull && python3 --version`
+
+
+
 
