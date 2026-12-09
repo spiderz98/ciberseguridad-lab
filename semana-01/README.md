@@ -54,12 +54,21 @@
   - fila 3: No. 8 | Time 0.225711493 | 10.0.2.15:42698 -> 104.20.23.154:80 | Info: `42698 -> 80 [ACK] Seq=1 Ack=1 Win=64240 Len=0`
 - DNS example.com: Displayed 6
   - Consulta: No. 1 | Time 0.000000000 | 10.0.2.15 -> 1.1.1.1 | Transaction ID 0x8791 | Info: `Standard query 0x8791 A example.com`
-  - Respuesta: No. 3 | Time 0.010493745 | 1.1.1.1 -> 10.0.2.15 | Transaction ID 0x8791 | Info: `Standard query response 0x8791 A example.com A 104.20.23.154 A 172.66.147.243 | Address 104.20.23.154 (TTL 110) - 172.66.147.243 (TTL 110)
+  - Respuesta: No. 3 | Time 0.010493745 | 1.1.1.1 -> 10.0.2.15 | Transaction ID 0x8791 | Info: `Standard query response 0x8791 A example.com A 104.20.23.154 A 172.66.147.243` | Address 104.20.23.154 (TTL 110) - 172.66.147.243 (TTL 110)
 - DNS kali.org: Displayed 4
 - Nota:
   - Probablemente debería dejar de escribir esto.. a menos que cambie de plan.
   - Próxima sesión (16:00), primer paso: `cd ciberseguridad-lab && git pull & python3 --version`
 
-
+### Tarde (Python: strings)
+- mie_01_strings.py 
+  - dominio[4] k | dominio[-3:] org | dominio[::-1] gro.ilak.www | upper() WWW.KALI.ORG
+  - len(dominio) 12 | count(".") 2 | find("kali") 4 | replace("www.", "") kali.org
+  - partes ['www', 'kali', 'org'] | len(partes) 3
+- mie_02_dominio.py
+  - Con `www.kali.org`: Subdominio: www | Nombre: kali | TLD: org
+  - Con `www.wikipedia.org`: Subdominio: www | Nombre: wikipedia | TLD: org
+  - Con `example.com`, error: `IndexError: list index out of range`
+- Líneas: mie_01_strings.py 32 | mie_02_dominio.py 12
 
 

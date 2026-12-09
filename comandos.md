@@ -31,18 +31,33 @@ dig -v # muestra la versión instalada de dig
 curl -s -o /dev/null http://example.com # hace una petición HTTP a example.com sin mostrar progreso ni contenido
 ```
 
-
 ## Python
 ```bash
 python3 --version # solo muestra la versión de python3
 which python3 # muestra donde se ubica el directorio de python3
 python3 <archivo>.py # ejecuta un script de python3
 type(variable) # muestra de que tipo es la variable
-int(paquetes_txt) # convierte el texto ["4911"] en el entero 4911 
-str(puerto) # convierte el entero 53 en el texto "53"
-float("0.75") # convierte texto (o un entero) en un número decimal
+int(paquetes_txt) # convierte la cadena ["4911"] en el entero 4911 
+str(puerto) # convierte el entero 53 en la cadena "53"
+float("0.75") # convierte cadena (o un entero) en un número decimal
 bool(0) # convierte un valor en True o False según su "veracidad" (truthness). Los valores vacíos ("", [], None) se los considera falsos
 ```
+## Python: strings
+```bash
+dominio[0] # devuelve el primer carácter
+dominio[-1] # devuelve el último carácter
+dominio[0:3] # devuelve los caracteres desde la posición 0 hasta la 2 (el 3 no se incluye)
+dominio[::-1] # devuelve el string invertido
+dominio.upper() # devuelve el string en mayúsculas
+dominio.lower() # devuelve el string en minúsculas
+len(dominio) # devuelve la cantidad de caracteres
+dominio.count(".") # devuelve cuántas veces aparece "." en el string
+dominio.find("kali") # devuelve la posición donde empieza "kali" (-1 si no está)
+dominio.replace("www.", "") # devuelve el string con "www." remplazado por nada
+dominio.split(".") # devuelva una lista con las partes separadas por "."
+f"Dominio: {dominio}" #  arma un string insertando el valor de la variable dominio
+```
+
 ## Git
 ```bash
 git pull  
