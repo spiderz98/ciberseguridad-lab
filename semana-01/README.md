@@ -40,4 +40,26 @@
 - Nota:
   - Mañana 10:00, primer paso: `cd /ciberseguridad-lab && git pull && wireshark &`
 
+## Miércoles
+### Mañana (Wireshark: handshake TCP y DNS) 
+- Captura: mie-handshake-dns.pcapng | Packets 128 | Elapsed 00:00:45 | Length 71 kB
+- Displayed: syn==1 6 | syn sin ack 4 | syn con ack 2 | SYN puerto 80 2 | SYN puerto 433 2
+- Primer SYN: No. 5 | [fd17:625c:f037:2:d956:d23a:b11c:ccf6]:40616 -> [2606:4700:10::6814:179a]:80  | Info: `40616 -> 80 [SYN] Seq=0 Win=64800 Len=0 MSS=1440 SACK_PERM TSval=3224338709 TSecr=0 WS=256` | Stream Index: 0
+- tcp.stream == 0: Displayed 2 
+  - fila 1: No. 5 | Time 0.011024498 | [fd17:625c:f037:2:d956:d23a:b11c:ccf6]:40616 -> [2606:4700:10::6814:179a]:80  | Info: `40616 -> 80 [SYN] Seq=0 Win=64800 Len=0 MSS=1440 SACK_PERM TSval=3224338709 TSecr=0 WS=256`
+  - fila 2: No. 19 | Time 21.012850885 | [2606:4700:10::6814:179a]:80 -> [fd17:625c:f037:2:d956:d23a:b11c:ccf6]:40615 | Info: `80 -> 40616 [RST, ACK] Seq=1 Ack=1 Win=65535 Len=0` 
+- tcp.stream == 1 (con SYN-ACK): Displayed 11
+  - fila 1: No. 6 | Time 0.212847886 | 10.0.2.15:42698 -> 104.20.23.154:80 | Info: `42698 -> 80 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=3656254757 TSecr=0 WS=256`
+  - fila 2: No. 7 | Time 0.225683364 | 104.20.23.154:80 -> 10.0.2.15:42698 | Info: `80 -> 42698 [SYN, ACK] Seq=0 Ack=1 Win=65535 Len=0 MSS=1460`
+  - fila 3: No. 8 | Time 0.225711493 | 10.0.2.15:42698 -> 104.20.23.154:80 | Info: `42698 -> 80 [ACK] Seq=1 Ack=1 Win=64240 Len=0`
+- DNS example.com: Displayed 6
+  - Consulta: No. 1 | Time 0.000000000 | 10.0.2.15 -> 1.1.1.1 | Transaction ID 0x8791 | Info: `Standard query 0x8791 A example.com`
+  - Respuesta: No. 3 | Time 0.010493745 | 1.1.1.1 -> 10.0.2.15 | Transaction ID 0x8791 | Info: `Standard query response 0x8791 A example.com A 104.20.23.154 A 172.66.147.243 | Address 104.20.23.154 (TTL 110) - 172.66.147.243 (TTL 110)
+- DNS kali.org: Displayed 4
+- Nota:
+  - Probablemente debería dejar de escribir esto.. a menos que cambie de plan.
+  - Próxima sesión (16:00), primer paso: `cd ciberseguridad-lab && git pull & python3 --version`
+
+
+
 
