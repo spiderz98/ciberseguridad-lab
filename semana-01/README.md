@@ -71,4 +71,20 @@
   - Con `example.com`, error: `IndexError: list index out of range`
 - Líneas: mie_01_strings.py 32 | mie_02_dominio.py 12
 
+## Jueves
+### Mañana (Wireshark: HTTP y HTTPS)
+- Captura: jue-http-https.pcapng | Packets 468 | Elapsed 00:01:11 | Length 146 kB
+- Displayed: http 10 | http.request 5 | http.response 5 | http.host contains "neverssl.com" 3
+  - Request 1: No. 14 | Método GET | URI / | Versión HTTP/1.1 | Host example.com | User-Agent curl/8.18.0
+  - Request 2: No. 51 | Método GET | URI /success.txt?ipv4 | Versión HTTP/1.1 | Host: detectportal | User-Agent Mozilla/5.0 # el ejercicio pedía hacer todo con curl, pero el host "neverssl.com" no respondía con este comando, por lo cual navegué a esa página desde el navegador. Esa es la razón por la cual hay un request del portal de Firefox.
+  - Response 1: No. 16 | 172.66.147.243 -> 10.0.2.15 | Código 200 OK | Content-Type text/html | Connection keep-alive
+  - Response 2: No. 53 | 151.101.1.91 -> 10.0.2.15 | Código 200 OK | Connection close
+- Follow TCP Stream HTTP: stream 2 | Entire conversation 1,011 bytes
+  - Primera línea petición: `GET / HTTP/1.1`
+  - Primera línea respuesta: `HTTP/1.1 200 OK`
+- Displayed HTTPs: tls 111 | Client Hello 7 | server_name kali.org 1 | content_type == 23 4 | http en 443 0 
+  - Client Hello: No. 108 | Server Name "www.kali.org"
+- Application Data fila 1: No. 59 | 10.0.2.15 -> 34.107.243.93 | Length 86 Bytes | Info `Application Data`
+  - Follow TCP Stream HTTPS: Entire conversation 112 bytes
+
 

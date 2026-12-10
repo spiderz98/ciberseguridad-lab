@@ -1,7 +1,9 @@
 ## Wireshark 
 ```bash
 wireshark & # interesante, con el "&" puedo abrir wireshark en segundo plano y seguir utilizando la terminal.
-- wireshark --version | head -1 # solo muestra la versión de wireshark
+wireshark --version | head -1 # solo muestra la versión de wireshark
+Statistics -> Capture File Properties # resumen de la captura 
+click derecho en un paquete -> Follow -> TCP Stream # abre la conversación completa de ese stream
 ```
 ## Wireshark (filtros)
 ```bash
@@ -15,9 +17,18 @@ dns && ip.addr == DNS
 !dns # muestra todos los paquetes que no son DNS y oculta los DNS
 tcp.flags.syn == 1 # muestra los paquetes con el flag SYN activado
 tcp.flags.syn == 1 && tcp.flags.ack == 0 # muestra paquetes con SYN activado y ACK desactivado
-tcp.flags.syn == 1 && tcp.flags.ack == 1 # los dos activados
+tcp.flags.syn == 1 && tcp.flags.ack == 1 # muestra paquetes con SYN y ACK activados
 tcp.stream == N # muestra los paquetes del stream index N
 dns.qry.name == "example.com" # muestra los paquetes DNS cuyo nombre es consultado es "example.com"
+http
+http.request
+http.response
+http.host contains "neverssl"
+tls
+tls.handshake.type == 1 # muestra los mensajes Client Hello
+tls.handshake.extensions_server_name == "www.kali.org" # muestra los Client Hello de ese servidor
+tls.record.content_type 23 # muestra los registros TLS de tipo Application Data
+http && tcp.port == 443 # muestra paquetes HTTP en el puerto 443
 ```
 
 ## Red
