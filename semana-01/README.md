@@ -87,4 +87,13 @@
 - Application Data fila 1: No. 59 | 10.0.2.15 -> 34.107.243.93 | Length 86 Bytes | Info `Application Data`
   - Follow TCP Stream HTTPS: Entire conversation 112 bytes
 
+### Tarde (Python: print e input)
+- jue_01_input.py con Kali y 443: Kali <class 'str'> / 443 <class 'str'> / 444 <class 'int'>
+- jue_01_input.py con puerto abc, error: `ValueError: invalid literal for int() with base 10: 'abc'`
+- jue_02_mensaje.py
+  - www.kali.org: Caracteres 12 | Partes 3 | Primera www | Última org
+  - 10.0.2.15: Caracteres 9 | Partes 4 | Primera 10 | Última 15
+  - neverssl.com: Caracteres 12 | Partes 2 | Primera neverssl | Última com
+  - (vacío): Caracteres 0 | Partes 1 | Primera - | Última - 
+- Líneas: jue_01_input.py 8 | jue_02_mensaje.py 10
 

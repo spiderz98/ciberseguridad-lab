@@ -52,12 +52,13 @@ int(paquetes_txt) # convierte la cadena ["4911"] en el entero 4911
 str(puerto) # convierte el entero 53 en la cadena "53"
 float("0.75") # convierte cadena (o un entero) en un número decimal
 bool(0) # convierte un valor en True o False según su "veracidad" (truthness). Los valores vacíos ("", [], None) se los considera falsos
+input("texto") # muestra el texto, espera que se escriba algo y lo devuelve como string
 ```
 ## Python: strings
 ```bash
-dominio[0] # devuelve el primer carácter
-dominio[-1] # devuelve el último carácter
-dominio[0:3] # devuelve los caracteres desde la posición 0 hasta la 2 (el 3 no se incluye)
+dominio[0] # devuelve el primer elemento de la lista
+dominio[-1] # devuelve el último elemento de la lista
+dominio[0:3] # devuelve los elementos desde la posición 0 hasta la 2 (el 3 no se incluye)
 dominio[::-1] # devuelve el string invertido
 dominio.upper() # devuelve el string en mayúsculas
 dominio.lower() # devuelve el string en minúsculas
