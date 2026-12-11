@@ -6,3 +6,6 @@ The Long Path
 - Wireshark: 4.6.3
 - Python: 3.13.11
 - Inicio del plan: 07/12/2026
+
+## Índice 
+- [Semana 01: Wireshark I y Python Básico](semana-01/README.md)

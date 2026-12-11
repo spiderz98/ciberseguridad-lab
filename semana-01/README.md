@@ -108,3 +108,10 @@
 - ss -tuln: 3 Líneas | Netid y puertos locales: tcp / 0.0.0.0:22
 - ss -tn established: 1 línea
 
+### Tarde (Python: integrador, informe y repaso)
+- vie_01_resumen.py Líneas: 20
+  - Corrida 1 (example.com): paquetes por segundo (pps) 2.84 | tipos int / float / bool
+  - Corrida 2 (www.kali.org): pps 6.59 | tipos int / float / bool
+  - Corrida 3 (duración 0), error: `ZeroDivisionError: float division by zero`
+- Repaso: commits 15 | scripts en semana-01/python 8 | capturas en semana-01/capturas 6 | líneas en comandos.md 84
+- Plantilla creada: semana-01/informe-sabado

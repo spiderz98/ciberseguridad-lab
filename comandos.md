@@ -55,6 +55,9 @@ str(puerto) # convierte el entero 53 en la cadena "53"
 float("0.75") # convierte cadena (o un entero) en un número decimal
 bool(0) # convierte un valor en True o False según su "veracidad" (truthness). Los valores vacíos ("", [], None) se los considera falsos
 input("texto") # muestra el texto, espera que se escriba algo y lo devuelve como string
+puerto == 80 or puerto == 443 # devuelve True si el puerto es 80 o 443
+paquetes / duracion # divide dos números y devuelve un decimal
+round(ratio, 2) # redondea a 2 decimales
 ```
 ## Python: strings
 ```bash
