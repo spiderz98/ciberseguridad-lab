@@ -29,6 +29,8 @@ tls.handshake.type == 1 # muestra los mensajes Client Hello
 tls.handshake.extensions_server_name == "www.kali.org" # muestra los Client Hello de ese servidor
 tls.record.content_type 23 # muestra los registros TLS de tipo Application Data
 http && tcp.port == 443 # muestra paquetes HTTP en el puerto 443
+http.request && ip # peticiones HTTP sobre IPv4
+http.request && dns
 ```
 
 ## Red

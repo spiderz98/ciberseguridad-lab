@@ -97,3 +97,14 @@
   - (vacío): Caracteres 0 | Partes 1 | Primera - | Última - 
 - Líneas: jue_01_input.py 8 | jue_02_mensaje.py 10
 
+## Viernes
+### Mañana (Wireshark: capas y cuaderno de comandos)
+- Paquete A (HTTP request): captura mie-handshake-dns.pcapng | No. 9  
+- Paquete B (DNS query): captura mie-handshake-dns.pcapng | No. 1
+- Detalle de campos en [capas-tcpip.md](capas-tcpip.md)
+- ping gateway 10.0.2.2: 4 transmitted | 4 received | 0% packet loss | rtt min/avg/max/mdev = 0.281/0.626/1.478/0.494 ms
+- ping example.com: 4 transmitted | 4 received | 0% packet loss | rtt min/avg/max/mdev = 13.028/13.151/13.238/0.106 ms
+- dig example.com: status NOERROR | ANSWER 2 | Query time 16 msec | SERVER 1.1.1.1#53(1.1.1.1) (UDP) | Direcciones 104.20.23.154 / 172.66.147.243
+- ss -tuln: 3 Líneas | Netid y puertos locales: tcp / 0.0.0.0:22
+- ss -tn established: 1 línea
+
