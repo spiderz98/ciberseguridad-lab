@@ -115,3 +115,13 @@
   - Corrida 3 (duración 0), error: `ZeroDivisionError: float division by zero`
 - Repaso: commits 15 | scripts en semana-01/python 8 | capturas en semana-01/capturas 6 | líneas en comandos.md 84
 - Plantilla creada: semana-01/informe-sabado
+
+## Sábado
+### Mañana (Wireshark: informe de navegación)
+- Captura: sab-navegacion.pcap | Packets 37777 | Elapsed 00:15:07 | Tamaño 38 MB
+- Endpoints IPv4: 39 filas | tls Client Hello 95 | consultas DNS 546 | rcode != 0: 0 
+- Algo raro (Displayed): tcp.analysis.flags 1591 | reset 196 | http.request 26 | icmp 14 | arp 4
+- Informe completado: [informe-sabado.md](informe-sabado.md)
+- Nota: 
+  - Próxima sesion (lunes), primer paso: `cd ciberseguridad-lab && git pull && mkdir -p semana-02/capturas`
+
