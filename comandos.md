@@ -56,35 +56,47 @@ http && tcp.port == 443 # muestra paquetes HTTP en el puerto 443
 http.request && ip # peticiones HTTP sobre IPv4
 http.request && dns
 ```
-## Python
+## Python: entorno y ejecución
 ```bash
 python3 --version # solo muestra la versión de python3
 which python3 # muestra donde se ubica el directorio de python3
 python3 <archivo>.py # ejecuta un script de python3
-type(variable) # muestra de que tipo es la variable
+```
+
+## Python: funciones y conversiones
+```bash
+type(variable) # muestra de qué tipo es la variable
 int(paquetes_txt) # convierte la cadena ["4911"] en el entero 4911 
 str(puerto) # convierte el entero 53 en la cadena "53"
 float("0.75") # convierte cadena (o un entero) en un número decimal
 bool(0) # convierte un valor en True o False según su "veracidad" (truthness). Los valores vacíos ("", [], None) se los considera falsos
 input("texto") # muestra el texto, espera que se escriba algo y lo devuelve como string
+len(dominio) # devuelve un número entero con la cantidad de elementos o caracteres de un objeto
 puerto == 80 or puerto == 443 # devuelve True si el puerto es 80 o 443
 paquetes / duracion # divide dos números y devuelve un decimal
 round(ratio, 2) # redondea a 2 decimales
 ```
-## Python: strings
+## Python: strings y listas
 ```bash
-dominio[0] # devuelve el primer elemento de la lista
-dominio[-1] # devuelve el último elemento de la lista
-dominio[0:3] # devuelve los elementos desde la posición 0 hasta la 2 (el 3 no se incluye)
+# Indexado y slicing
+dominio[0] # devuelve el primer carácter
+dominio[-1] # devuelve el último carácter
+dominio[0:3] # devuelve los caracteres desde la posición 0 hasta la 2 (el 3 no se incluye) 
 dominio[::-1] # devuelve el string invertido
+
+# Métodos de str
 dominio.upper() # devuelve el string en mayúsculas
 dominio.lower() # devuelve el string en minúsculas
-len(dominio) # devuelve la cantidad de caracteres
 dominio.count(".") # devuelve cuántas veces aparece "." en el string
 dominio.find("kali") # devuelve la posición donde empieza "kali" (-1 si no está)
-dominio.replace("www.", "") # devuelve el string con "www." remplazado por nada
-dominio.split(".") # devuelva una lista con las partes separadas por "."
+dominio.replace("www.", "") # devuelve el string con "www." reemplazado por nada
+dominio.split(".") # devuelve una lista con las partes separadas por "."
 f"Dominio: {dominio}" #  arma un string insertando el valor de la variable dominio
+
+# Listas
+puertos = [80, 443] # los corchetes definen una lista; acá, "puertos" de dos enteros (int)
+puertos.append(53) # añade el entero 53 a la lista "puertos"
+puertos.remove(443) # borra el entero 443 de la lista "puertos"
 ```
 ## Git
 ```bash
