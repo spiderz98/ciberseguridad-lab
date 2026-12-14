@@ -1,6 +1,30 @@
+## Linux: administración del sistema
+```bash
+apt install # descarga e instala programas desde los repositorios configurados en distribuciones Linux basadas en Debian
+useradd -m -s /bin/bash ftptest # crea una cuenta nueva a nombre de "ftptest", su directorio personal (home) y le asigna Bash como shell predeterminada
+passwd ftptest # establece o cambia la contraseña del usuario ftptest
+id # muestra identidad de usuario, incluyendo identificador numérico (UID), su grupo actual (GID) y los grupos secundarios a los que pertenece 
+systemctl start vsftpd # inicia el servicio FTP vsftpd en segundo plano
+systemctl status vsftpd --no-pager # verifica si el servicio vsftpd está funcionando e imprime el resultado directo sin un visor
+```
+## Red
+```bash
+ip a 
+ip route | grep default # Default Gateway
+grep nameserver /etc/resolv.conf # IP del DNS
+dig # consulta servidores DNS 
+nslookup # consulta servidores DNS (mas simple y directo)
+dig -v # muestra la versión instalada de dig
+curl -s -o /dev/null http://example.com # hace una petición HTTP a example.com sin mostrar progreso ni contenido
+ss -tlnp # lista todos los puertos TCP (t) que están abiertos y escuchando (l) conexiones entrantes, en carácter numérico (n) junto con el programa (p) que los está utilizando
+```
+## FTP
+```bash
+ftp localhost # abre un cliente FTP para intentar conectarse a la propia máquina
+```
 ## Wireshark 
 ```bash
-wireshark & # interesante, con el "&" puedo abrir wireshark en segundo plano y seguir utilizando la terminal.
+wireshark & # interesante, con el "&" puedo abrir wireshark en segundo plano y seguir utilizando la terminal
 wireshark --version | head -1 # solo muestra la versión de wireshark
 Statistics -> Capture File Properties # resumen de la captura 
 click derecho en un paquete -> Follow -> TCP Stream # abre la conversación completa de ese stream
@@ -32,18 +56,6 @@ http && tcp.port == 443 # muestra paquetes HTTP en el puerto 443
 http.request && ip # peticiones HTTP sobre IPv4
 http.request && dns
 ```
-
-## Red
-```bash
-ip a 
-ip route | grep default # Default Gateway
-grep nameserver /etc/resolv.conf # IP del DNS
-dig # consulta servidores DNS 
-nslookup # consulta servidores DNS (mas simple y directo)
-dig -v # muestra la versión instalada de dig
-curl -s -o /dev/null http://example.com # hace una petición HTTP a example.com sin mostrar progreso ni contenido
-```
-
 ## Python
 ```bash
 python3 --version # solo muestra la versión de python3
@@ -74,7 +86,6 @@ dominio.replace("www.", "") # devuelve el string con "www." remplazado por nada
 dominio.split(".") # devuelva una lista con las partes separadas por "."
 f"Dominio: {dominio}" #  arma un string insertando el valor de la variable dominio
 ```
-
 ## Git
 ```bash
 git pull  

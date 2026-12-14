@@ -46,8 +46,7 @@ Aparecen 95 paquetes de inicio de handshake TLS (Client Hello). De los cuales, l
 - Paquetes RST: 196 
   - IPv4: enviados por 10.0.2.15: 84 | recibidos por 10.0.2.15: 29
   - IPv6: enviados por la VM: 0 | recibidos por la VM: 83
-  - Dato a destacar: 26 RST entre 10.0.2.15 y 23.192.130.120 (enviados por 10.0.2.15) en 1 segundo, entre t=792.165595716s y t=792.413435614s. Es el mismo host con más tráfico (27 MB).
-  - 
+  - Dato a destacar: 26 RST entre 10.0.2.15 y 23.192.130.120 (enviados por 10.0.2.15) en 1 segundo, entre t=792.165595716s y t=792.413435614s. Es el mismo host con más tráfico (27 MB). 
 - Paquetes http.request (contenido sin cifrar): 26 | Esperado, ya que visité varias páginas en el puerto 80 (neverssl, httpforever)
 - Paquetes ICMP: 14
   - Los 14 paquetes registrados como cloudflare (según whois)
