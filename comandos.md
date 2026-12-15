@@ -102,6 +102,15 @@ f"Dominio: {dominio}" #  arma un string insertando el valor de la variable domin
 puertos = [80, 443] # los corchetes definen una lista; acá, "puertos" de dos enteros (int)
 puertos.append(53) # añade el entero 53 a la lista "puertos"
 puertos.remove(443) # borra el entero 443 de la lista "puertos"
+puertos.sort() # ordena la lista de menor a mayor y la modifica (devuelve None)
+puertos.sort(reverse=True) # ordena la lista de mayor a menor y la modifica (devuelve None)
+```
+### Python: bucles
+```bash
+for # inicia el bucle; indica "para cada elemento..."
+in # separa el nombre de la variable de la colección que se recorre
+for p in puertos: # recorre la lista: en cada vuelta, p to:wqma el valor del siguiente elemento
+    print(p) # el bloque indentado (4 espacios) se repite en cada vuelta
 ```
 ## Git
 ```bash
