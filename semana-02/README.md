@@ -19,4 +19,11 @@
 - Nota
   - Dejo de escribir las líneas de salida (`wc -l`), ya que no me aporta nada didáctico.
   - Mañana 10:00, primer paso `systemctl status vsftpd --no-pager | head -5`, si no está `active`, `systemctl start vsftpd && wireshark &`
+## Martes
+### Mañana (Captura del login FTP)
+- `mar-ftp-login.pcapng`: 
+  - Interfaz `lo` | Packets 68 | Length 8,910 bytes | Elapsed 00:00:39
+  - Displayed: ftp (33) | "USER" (2) / No. 6 ::1:38608 -> ::1:21 `Request arg: ftptest` / No. 26 ::1:46682 -> ::1:21 `Request arg: ftptest` | "PASS" (2) / No. 10 ::1:38608 -> ::1:21 `Request arg: ****` / No. 30 ::1:46682 -> ::1:21 `Request arg: ****` | Code 220 (2) `(vsFTPD 3.0.5)` | Code 230 (1) `Login successful`| Code 530 (1) `Login incorrect` (::1:38608)
+  - Follow TCP Stream "PASS": stream index(SI) 0 / 1 | `SI_0` 120 bytes / líneas usuario-contraseña (2) / PASS `****` - 530 Login incorrect - QUIT | `SI_1` 412 bytes / líneas usuario-contraseña (2) / 230 Login successful. - SYST - 215 UNIX Type: L8  
+
 

@@ -22,14 +22,15 @@ ss -tlnp # lista todos los puertos TCP (t) que están abiertos y escuchando (l) 
 ```bash
 ftp localhost # abre un cliente FTP para intentar conectarse a la propia máquina
 ```
-## Wireshark 
+## Wireshark
+### Wireshark y menus 
 ```bash
 wireshark & # interesante, con el "&" puedo abrir wireshark en segundo plano y seguir utilizando la terminal
 wireshark --version | head -1 # solo muestra la versión de wireshark
 Statistics -> Capture File Properties # resumen de la captura 
-click derecho en un paquete -> Follow -> TCP Stream # abre la conversación completa de ese stream
+click derecho en un paquete -> Follow -> TCP Stream/FTP Stream # abre la conversación completa de ese stream
 ```
-## Wireshark (filtros)
+### Wireshark (filtros)
 ```bash
 port 53
 host DNS
@@ -55,15 +56,19 @@ tls.record.content_type 23 # muestra los registros TLS de tipo Application Data
 http && tcp.port == 443 # muestra paquetes HTTP en el puerto 443
 http.request && ip # peticiones HTTP sobre IPv4
 http.request && dns
+ftp 
+ftp.request.command == "" # comandos del cliente (PASS, USER...)
+ftp.response.code == "" # codigos de respuesta del servidor (220, 230, 530...)
 ```
-## Python: entorno y ejecución
+## Python
+### Python: entorno y ejecución
 ```bash
 python3 --version # solo muestra la versión de python3
 which python3 # muestra donde se ubica el directorio de python3
 python3 <archivo>.py # ejecuta un script de python3
 ```
 
-## Python: funciones y conversiones
+### Python: funciones y conversiones
 ```bash
 type(variable) # muestra de qué tipo es la variable
 int(paquetes_txt) # convierte la cadena ["4911"] en el entero 4911 
@@ -76,7 +81,7 @@ puerto == 80 or puerto == 443 # devuelve True si el puerto es 80 o 443
 paquetes / duracion # divide dos números y devuelve un decimal
 round(ratio, 2) # redondea a 2 decimales
 ```
-## Python: strings y listas
+### Python: strings y listas
 ```bash
 # Indexado y slicing
 dominio[0] # devuelve el primer carácter
