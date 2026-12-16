@@ -35,3 +35,24 @@
   - for p in puertos(1) `Revisando el puerto 21, 22, 80, 443` | for p in puertos(2) `Puerto 21, 22, 25, 80, 443 | está en la lista: True` | for p in puertos(3) `Puerto 21, 22, 25, 80, 443 aparece 1 una vez`
   - .(sort) [21, 22, 25, 80, 443]
   - .append(80) - for p in puertos(3) `Puerto 21, 22, 443 aprece 1 vez` / `Puerto 80 aparece 2 vez`
+## Miércoles
+### Mañana (Servidor HTTP en Python y captura)
+- `http-lab/index.html` | 25 bytes
+  - Arranque `Serving HTTP on 0.0.0.0 port 8080 (http://0.0.0.0:8080/) ...` | ss `LISTEN 0.0.0.0:8080 0.0.0.0:* users:(("python3",pid=6931,fd=3))`
+- `mie-http-8080.pcapng`:
+  - Packets 86 | Length 14 kB | Elapsed 00:01:11
+  - headers > GET / HTTP 1.1 - < HTTP/1.0 200 OK
+  - tcp.port 8080 (86) | http (14) | request (7) | response (7) | method GET (7) | response 200 (3) | response 404 (4) | `user_agent` "curl" (2)
+  - Primer GET: No. 4 | 127.0.0.1:49064 -> 127.0.0.1:8080 | Request URI / | Host localhost:8080 | User-Agent Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+  - Primer response: No. 8 | 200 OK | Server SimpleHTTP/0.6 Python/3.13.11 | Content-type text/html | Content-Length 25 | Last-Modified Wed, 16 Dec 2026 10:02:07
+  - Petición fuera de /: `noexiste.html` | 404 File not found 
+  - Stream Index 0 (primer GET) 649 bytes
+- Log del servidor: 11 líneas | IP cliente 127.0.0.1 | GET (/) HTTP/1.1 200 - | GET (/noexiste.html, favicon.ico) HTTP/1.1 404 - `code 404, message File not Found` | Mensaje al apagar `Keyboard interrupt received, exiting`
+
+
+
+
+
+
+
+

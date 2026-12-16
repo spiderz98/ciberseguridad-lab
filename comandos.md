@@ -17,6 +17,7 @@ nslookup # consulta servidores DNS (mas simple y directo)
 dig -v # muestra la versión instalada de dig
 curl -s -o /dev/null http://example.com # hace una petición HTTP a example.com sin mostrar progreso ni contenido
 ss -tlnp # lista todos los puertos TCP (t) que están abiertos y escuchando (l) conexiones entrantes, en carácter numérico (n) junto con el programa (p) que los está utilizando
+curl -v # modo verbose; imprime en pantalla todo el diálogo que ocurre durante la conexión
 ```
 ## FTP
 ```bash
@@ -59,6 +60,9 @@ http.request && dns
 ftp 
 ftp.request.command == "" # comandos del cliente (PASS, USER...)
 ftp.response.code == "" # codigos de respuesta del servidor (220, 230, 530...)
+http.request.method == "GET"
+http.responde.code == 200/404
+http.user_agent contains "curl"
 ```
 ## Python
 ### Python: entorno y ejecución
@@ -66,6 +70,7 @@ ftp.response.code == "" # codigos de respuesta del servidor (220, 230, 530...)
 python3 --version # solo muestra la versión de python3
 which python3 # muestra donde se ubica el directorio de python3
 python3 <archivo>.py # ejecuta un script de python3
+python -m http.server 8080 # levanta un servidor web simple en la máquina local, que sirve por HTTP los archivos de la carpeta donde se ejecuta el comando mediante el puerto 8080
 ```
 
 ### Python: funciones y conversiones
@@ -109,7 +114,7 @@ puertos.sort(reverse=True) # ordena la lista de mayor a menor y la modifica (dev
 ```bash
 for # inicia el bucle; indica "para cada elemento..."
 in # separa el nombre de la variable de la colección que se recorre
-for p in puertos: # recorre la lista: en cada vuelta, p to:wqma el valor del siguiente elemento
+for p in puertos: # recorre la lista: en cada vuelta, p toma el valor del siguiente elemento
     print(p) # el bloque indentado (4 espacios) se repite en cada vuelta
 ```
 ## Git
