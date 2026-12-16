@@ -110,6 +110,17 @@ puertos.remove(443) # borra el entero 443 de la lista "puertos"
 puertos.sort() # ordena la lista de menor a mayor y la modifica (devuelve None)
 puertos.sort(reverse=True) # ordena la lista de mayor a menor y la modifica (devuelve None)
 ```
+### Python: diccionarios
+```bash
+servicios = {21: 'FTP', 22: 'SSH', 80: 'HTTP'} # crea un diccionario con pares clave:valor
+print(servicios[21]) # devuelve el valor de la clave 21; si la clave no existe, lanza KeyError
+servicios[53] = "DNS" # agrega la clave 53 al valor "DNS" (si la clave ya existía, reemplaza su valor)
+servicios.get(80) # devuelve el valor de la clave 80; si no existe, devuelve None en vez de error
+servicios.keys() # devuelve las claves del diccionario (21, 22, 80)
+servicios.values() # devuelve los valores del diccionario (FTP, SSH, HTTP)
+servicios.items() # devuelve los pares [(21, 'FTP'), (22 'SSH'), (80: 'HTTP')] 
+
+```
 ### Python: bucles
 ```bash
 for # inicia el bucle; indica "para cada elemento..."

@@ -48,7 +48,16 @@
   - Petición fuera de /: `noexiste.html` | 404 File not found 
   - Stream Index 0 (primer GET) 649 bytes
 - Log del servidor: 11 líneas | IP cliente 127.0.0.1 | GET (/) HTTP/1.1 200 - | GET (/noexiste.html, favicon.ico) HTTP/1.1 404 - `code 404, message File not Found` | Mensaje al apagar `Keyboard interrupt received, exiting`
-
+### Tarde (Python: diccionarios)
+- `mie_01_diccionarios.py`: Salidas
+  - [21] FTP | .get(80) HTTP | get(8080) None | 8080, `desconocido` 
+  - .keys() `dict_keys([21, 22, 80, 443])` | .values() `dict_values(['FTP', 'SSH', 'HTTP', 'HTTPS'])`
+  - len (4) | list(.keys) `[21, 22, 80, 443]`
+  - cambio (22, 8080) `{21: 'FTP', 22: 'SSH (cifrado)', 80: 'HTTP', 443: 'HTTPS', 8080: 'HTTP alternativo'}`
+  - servicios[25], error: `KeyError: 25`
+- `mie_02_servicios.py`: Salidas
+  - (80) HTTP, True | (53) DNS, True | (9999) no está en el diccionario, False 
+  - (HTTP[Texto]) error: `ValueError: invalid literal for int() with base 10: 'HTTP'`
 
 
 
