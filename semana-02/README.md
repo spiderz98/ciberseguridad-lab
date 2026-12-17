@@ -69,7 +69,14 @@
   - content_type 23 (2) | No. 2340 | Length (82) bytes | Info: `Application Data` | stream-index 15 | 52 bytes | Texto ilegible
 - `mie-http-8080.pcapng`: primer paquete http.request
   - stream-index 0 | 649 bytes | Texto legible [Cliente: Método, Host, User-Agent], [Servidor: Código de respuesta, Server, Content-type, Content-Length]
-
+### Tarde (Python: bucles con diccionarios y range())
+- `jue_01_bucles.py`: Salidas
+  - puerto, nombre 21 FTP / 22 SSH / 80 HTTP / 443 HTTPS | puerto in servicios 21 / 22 / 80 / 443 | puerto in servicios.values FTP / SSH / HTTP / HTTPS 
+  - range(5) 0-1-2-3-4 | range(2, 6) 2-3-4-5 | range(0, 10, 3) 0-3-6-9 | range(len(servicios)) 0-1-2-3
+- `jue_02_fstrings.py`: Salidas
+  - primer bucle: El puerto 21 corresponde a FTP, 80 a HTTP, 443 a HTTPs, 8080 a HTTP alternativo 
+  - valor `contador` (5) | range(3) puerto 21, 80, 443
+  - puertos[25] = "SMTP" | + El puerto 53 corresponde a DNS | + valor `contador` (6)
 
 
 

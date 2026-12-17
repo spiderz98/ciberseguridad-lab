@@ -128,7 +128,13 @@ servicios.items() # devuelve los pares [(21, 'FTP'), (22 'SSH'), (80: 'HTTP')]
 for # inicia el bucle; indica "para cada elemento..."
 in # separa el nombre de la variable de la colección que se recorre
 for p in puertos: # recorre la lista: en cada vuelta, p toma el valor del siguiente elemento
-    print(p) # el bloque indentado (4 espacios) se repite en cada vuelta
+    print(p) # el bloque indentado (3 espacios) se repite en cada vuelta
+for puerto, nombre in servicios.items(): # en cada vuelta, puerto toma la clave, y nombre el valor
+    print(f"{puerto} -> {nombre}")
+for i in range(5): # repite 5 veces con i = 0, 1, 2, 3, 4
+for i in range(2, 6): # i = 2, 3, 4, 5 (empieza en 2, el 6 no se incluye)
+for i in range(0, 10, 3): # i = 0, 3, 6, 9 (de a 3, el 10 no se incluye)
+for i in range(len(servicios)): # i = 0, 1, 2... hasta la cantidad de elementos
 ```
 ## Git
 ```bash
