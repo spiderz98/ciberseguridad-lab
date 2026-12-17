@@ -48,6 +48,7 @@
   - Petición fuera de /: `noexiste.html` | 404 File not found 
   - Stream Index 0 (primer GET) 649 bytes
 - Log del servidor: 11 líneas | IP cliente 127.0.0.1 | GET (/) HTTP/1.1 200 - | GET (/noexiste.html, favicon.ico) HTTP/1.1 404 - `code 404, message File not Found` | Mensaje al apagar `Keyboard interrupt received, exiting`
+
 ### Tarde (Python: diccionarios)
 - `mie_01_diccionarios.py`: Salidas
   - [21] FTP | .get(80) HTTP | get(8080) None | 8080, `desconocido` 
@@ -58,7 +59,16 @@
 - `mie_02_servicios.py`: Salidas
   - (80) HTTP, True | (53) DNS, True | (9999) no está en el diccionario, False 
   - (HTTP[Texto]) error: `ValueError: invalid literal for int() with base 10: 'HTTP'`
-
+## Jueves
+### Mañana (HTTPS, Client Hello y Server Hello)
+- `jue-https.pcapng`:
+  - Interfaz eth0 | 10.0.2.15 | Length 2,555 kB | Elapsed 00:00:51 | Packets 2471 
+  - tls (17) | Client Hello (8) | Server Hello (8) | Certificate (0) | server.name "kali.org" (0)
+  - Client Hello 1: No. 27 | TLS 1.2 | Cipher Suites (17) | server_name `cloudflare-ech.com` | supported_versions TLS 1.3, TLS 1.2 
+  - Server Hello 1: No. 30 | TLS 1.2 | Cipher Suite `TLS_AES_128_GCM_SHA256` | supported_versions TLS 1.3
+  - content_type 23 (2) | No. 2340 | Length (82) bytes | Info: `Application Data` | stream-index 15 | 52 bytes | Texto ilegible
+- `mie-http-8080.pcapng`: primer paquete http.request
+  - stream-index 0 | 649 bytes | Texto legible [Cliente: Método, Host, User-Agent], [Servidor: Código de respuesta, Server, Content-type, Content-Length]
 
 
 
