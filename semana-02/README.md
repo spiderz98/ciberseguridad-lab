@@ -77,7 +77,28 @@
   - primer bucle: El puerto 21 corresponde a FTP, 80 a HTTP, 443 a HTTPs, 8080 a HTTP alternativo 
   - valor `contador` (5) | range(3) puerto 21, 80, 443
   - puertos[25] = "SMTP" | + El puerto 53 corresponde a DNS | + valor `contador` (6)
-
+## Viernes 
+### Mañana (Repaso)
+- `vie_repaso.pcapng`:
+  - Interfaz eth0 | Length 105 kB | Elapsed 00:00:42 | Packets 335
+  - Handshake example.com | [SYN] No. 174 Time 28.449329892 | [SYN, ACK] No. 175 Time 28.460206229 | [ACK] No. 177 Time 28.460434660 
+  - Consulta DNS No. 128 / Transaction ID: 0x63d4 | Respuesta DNS No. 129 / Transaction ID: 0x63d4 | Direcciones `example.com: type A, class IN, addr 104.20.23.154`, `example.com: type A, class IN, addr 172.66.147.243`
+  - HTTP `example.com` | Request GET No. 177 | Response HTTP/1.1 200 OK No. 179 [Request URI: /] 
+#### Filtros usados
+```bash 
+# Handshake TCP
+tcp.port == 80
+http
+http.host == "example.com"
+tcp.flags.syn 
+tcp stream eq 9/4
+# Consulta DNS
+dns.qry.name == "example.com"
+# HTTP Request/Response
+http.request.method == "GET"
+http.response.code == 200
+```
+- Plantilla creada: semana-02/informe-sabado.md
 
 
 
