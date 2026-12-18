@@ -121,6 +121,8 @@ servicios.get(80) # devuelve el valor de la clave 80; si no existe, devuelve Non
 servicios.keys() # devuelve las claves del diccionario (21, 22, 80)
 servicios.values() # devuelve los valores del diccionario (FTP, SSH, HTTP)
 servicios.items() # devuelve los pares [(21, 'FTP'), (22 'SSH'), (80: 'HTTP')] 
+conteo = {} # diccionario vacío que se usa como contador
+conteo[p] = conteo.get(p, 0) + 1 # suma 1 al contador de p; si p no estaba, arranca desde 0
 
 ```
 ### Python: bucles

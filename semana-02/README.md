@@ -100,6 +100,17 @@ http.response.code == 200
 ```
 - Plantilla creada: semana-02/informe-sabado.md
 
+### Tarde (Python: Integrador (diccionarios, listas y for))
+- `vie_01_resumen_puertos.py`: Salidas
+  - conteo.get(p, 0) + 1 {443: 3, 80: 2, 53: 1, 21: 1, 9999: 1, 8080: 1} 
+  - 443 3 veces, cifrado True | 80 2 veces, cifrado False | 53, 21, 53, 9999 1 vez, cifrado False
+  - claves.sort [21, 53, 80, 443, 8080, 9999]
+  - len(claves) 6 | len(observados) 9
+- `vie_01_resumen_puertos.py`: observados + [22, 22, 25]
+  - conteo.get(p, 0) + 1 {443: 3, 80: 2, 53: 1, 22: 2, 21: 1, 9999: 1, 25: 1, 8080, 1}
+  - claves.sort [21, 22, 25, 53, 80, 443, 8080, 9999]
+  - len(claves) 8 | len(observados) 12
+
 
 
 
