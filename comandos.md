@@ -6,6 +6,9 @@ passwd ftptest # establece o cambia la contraseña del usuario ftptest
 id # muestra identidad de usuario, incluyendo identificador numérico (UID), su grupo actual (GID) y los grupos secundarios a los que pertenece 
 systemctl start vsftpd # inicia el servicio FTP vsftpd en segundo plano
 systemctl status vsftpd --no-pager # verifica si el servicio vsftpd está funcionando e imprime el resultado directo sin un visor
+systemctl stop vsftpd # detiene de inmediato el servicio vsftpd
+echo "texto" | sudo tee prueba.txt # escribe "texto" dentro de prueba.txt con permisos de root
+chown ftptest:ftptest prueba.txt # cambia el propietario (owner) y el grupo de prueba.txt al usuario ftptest 
 ```
 ## Red
 ```bash
@@ -22,6 +25,7 @@ curl -v # modo verbose; imprime en pantalla todo el diálogo que ocurre durante 
 ## FTP
 ```bash
 ftp localhost # abre un cliente FTP para intentar conectarse a la propia máquina
+get prueba.txt # descarga el archivo prueba.txt desde el servidor remoto al equipo local
 ```
 ## Wireshark
 ### Wireshark y menus 
@@ -59,8 +63,10 @@ tls.record.content_type 23 # muestra los registros TLS de tipo Application Data
 http && tcp.port == 443 # muestra paquetes HTTP en el puerto 443
 http.request && ip # peticiones HTTP sobre IPv4
 http.request && dns
-ftp 
+ftp
+ftp-data # muestra el canal de datos de FTP (comandos y respuestas)
 ftp.request.command == "" # comandos del cliente (PASS, USER...)
+ftp.request.command == "RETR" # muestra los pedidos de descarga de archivos 
 ftp.response.code == "" # codigos de respuesta del servidor (220, 230, 530...)
 http.request.method == "GET"
 http.responde.code == 200/404

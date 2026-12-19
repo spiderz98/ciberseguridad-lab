@@ -9,3 +9,4 @@ The Long Path
 
 ## Índice 
 - [Semana 01: Wireshark I y Python Básico](semana-01/README.md)
+- [Semana 02: Wireshark II, protocolos | Python: listas, diccionarios y bucles](semana-02/README.md)

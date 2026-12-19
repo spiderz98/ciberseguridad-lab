@@ -110,7 +110,11 @@ http.response.code == 200
   - conteo.get(p, 0) + 1 {443: 3, 80: 2, 53: 1, 22: 2, 21: 1, 9999: 1, 25: 1, 8080, 1}
   - claves.sort [21, 22, 25, 53, 80, 443, 8080, 9999]
   - len(claves) 8 | len(observados) 12
-
+## Sábado
+### Mañana (Informe)
+- Captura: `sab-ftp.pcapng` | Packets 77 | Length 10392 bytes | Elapsed 00:00:58
+- Captura: `sab-http-https` | Packets 40215 | Length 42468580 bytes | Elapsed 00:14:08
+- Informe completado: [informe-sabado.md](informe-sabado.md)
 
 
 
