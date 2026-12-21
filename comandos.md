@@ -22,6 +22,13 @@ curl -s -o /dev/null http://example.com # hace una petición HTTP a example.com 
 ss -tlnp # lista todos los puertos TCP (t) que están abiertos y escuchando (l) conexiones entrantes, en carácter numérico (n) junto con el programa (p) que los está utilizando
 curl -v # modo verbose; imprime en pantalla todo el diálogo que ocurre durante la conexión
 ```
+### Nmap
+```bash
+nmap IP # revisa los 1000 puertos más comunes y muestra el estado de cada uno
+nmap IP -p- # escanea los 65535 puertos (todos)
+nmap IP -sV # detecta la versión del servicio que corre en cada puerto abierto
+nmap -oN [archivo] IP # guarda el resultado en un archivo en formato normal (legible)
+```
 ## FTP
 ```bash
 ftp localhost # abre un cliente FTP para intentar conectarse a la propia máquina
@@ -129,8 +136,8 @@ servicios.values() # devuelve los valores del diccionario (FTP, SSH, HTTP)
 servicios.items() # devuelve los pares [(21, 'FTP'), (22 'SSH'), (80: 'HTTP')] 
 conteo = {} # diccionario vacío que se usa como contador
 conteo[p] = conteo.get(p, 0) + 1 # suma 1 al contador de p; si p no estaba, arranca desde 0
-
 ```
+
 ### Python: bucles
 ```bash
 for # inicia el bucle; indica "para cada elemento..."
@@ -144,6 +151,14 @@ for i in range(2, 6): # i = 2, 3, 4, 5 (empieza en 2, el 6 no se incluye)
 for i in range(0, 10, 3): # i = 0, 3, 6, 9 (de a 3, el 10 no se incluye)
 for i in range(len(servicios)): # i = 0, 1, 2... hasta la cantidad de elementos
 ```
+
+### Python: condicionales
+```bash
+if puerto == 80: # ejecuta su bloque solo si la condición es verdadera
+elif puerto == 443: # se evalúa solo si las condiciones anteriores fueron falsas; permite encadenar más casos
+else: # se ejecuta si ninguna de las condiciones anteriores se cumplió. No lleva condición
+```
+
 ## Git
 ```bash
 git pull  
