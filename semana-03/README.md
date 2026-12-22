@@ -20,3 +20,22 @@
   - 21 "Conocido: FTP" | 22 "Conocido: SSH" | 80 "Conocido: HTTP" | 443 "Conocido: HTTPS"
   - 8080 "No es conocido"
   - abc, error: `ValueError: invalid literal for int() with base 10: 'abc'`
+## Martes
+### Mañana (Wireshark y Nmap)
+- `mar-nmap-connect.pcapng`: Packets 2006 | Length 196996 bytes | Elapsed 00:00:00 | Nmap puertos: 21 ftp, 22 ssh, 8080 http-proxy
+  - Displayed syn=1/ack=0 (1000) | syn=1/ack=1 (3) | reset=1 (1000) | reset=1/ack=1 (1000)
+  - 21/tcp open Src 127.0.0.1 / Dst 127.0.0.1 | 48404 -> 21 [SYN] / 21 -> 48404 [SYN, ACK] / 48404 -> 21 [ACK] / 48404 -> 21 [RST, ACK]
+  - 23/tcp closed Src 127.0.0.1 / Dst 127.0.0.1 | 52420 -> 23 [SYN] / 23 -> 52420 [RST, ACK]
+  - Conversations TCP (1000) | 21 22 8080 (4 paquetes) | Paquetes por conversación típica (2 paquetes)
+- `mar-nmap-syn.pcapng`: Packets 2003 | Length 180612 bytes | Elapsed 00:00:00 | Nmap puertos: 21 ftp, 22 ssh, 8080 http-proxy
+  - Displayed syn=1/ack=0 (1000) | syn=1/ack=1 (3) | reset=1 (1000) | reset=1/ack=1 (997)
+  - 21/tcp open Src 127.0.0.1 / Dst 127.0.0.1 | 53441 -> 21 [SYN] / 21 -> 53441 [SYN, ACK] / 53441 -> 21 [RST]
+  - 23/tcp closed Src 127.0.0.1 / Dst 127.0.0.1 | 53441 -> 23 [SYN] / 23 -> 53441 [RST, ACK] 
+  - Conversations TCP (1000) | 21 22 8080 (3 paquetes) | Paquetes por conversación típica (2 paquetes)
+- Diferencias captura A y B en el puerto 21: 
+  - A: `SYN -> SYN, ACK -> ACK -> RST, ACK`
+  - B: `SYN -> SYN, ACK -> RST`
+- Señales por las que puedo deducir que las dos capturas son escaneos: 
+  - El envío deliberado a los primeros 1024 puertos. 
+  - En la captura A, la prueba de un TCP scan (SYN, SYN/ACK y ACK) y en la captura B un escaneo "sigiloso" (SYN -> SYN/ACK -> RST). 
+  - La duración de la captura (menos de 1 segundo) muestra que fue una ráfaga temporal.

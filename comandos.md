@@ -28,6 +28,8 @@ nmap IP # revisa los 1000 puertos más comunes y muestra el estado de cada uno
 nmap IP -p- # escanea los 65535 puertos (todos)
 nmap IP -sV # detecta la versión del servicio que corre en cada puerto abierto
 nmap -oN [archivo] IP # guarda el resultado en un archivo en formato normal (legible)
+nmap -sT IP # escaneo de conexión TCP vía handshake de tres pasos (SYN, SYN-ACK, ACK). No requiere permisos de root
+nmap -sS IP # envía paquetes SYN para detectar puertos abiertos sin completar el handshake de tres vías (SYN, SYN-ACK, RST). Requiere permisos de root
 ```
 ## FTP
 ```bash
@@ -40,6 +42,7 @@ get prueba.txt # descarga el archivo prueba.txt desde el servidor remoto al equi
 wireshark & # interesante, con el "&" puedo abrir wireshark en segundo plano y seguir utilizando la terminal
 wireshark --version | head -1 # solo muestra la versión de wireshark
 Statistics -> Capture File Properties # resumen de la captura 
+Statistics -> Conversations -> TCP # muestra una fila por cada conexión distinta (cada combinación IP:puerto <-> IP:puerto)
 click derecho en un paquete -> Follow -> TCP Stream/FTP Stream # abre la conversación completa de ese stream
 ```
 ### Wireshark (filtros)
