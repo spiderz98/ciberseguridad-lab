@@ -160,6 +160,18 @@ for i in range(len(servicios)): # i = 0, 1, 2... hasta la cantidad de elementos
 if puerto == 80: # ejecuta su bloque solo si la condición es verdadera
 elif puerto == 443: # se evalúa solo si las condiciones anteriores fueron falsas; permite encadenar más casos
 else: # se ejecuta si ninguna de las condiciones anteriores se cumplió. No lleva condición
+#-- condicionales anidados --#
+if puerto == 22: # if externo: se evalua primero
+   if intentos > 5: # if anidado: solo se evalúa si el externo fue True
+      print("posible fuerza bruta en SSH")
+#----------------------------#
+```
+### Python: operadores lógicos
+```bash
+puerto > 100 and puerto < 1000 # True solo si las dos condiciones son verdaderas
+puerto == 80 or puerto == 443 # True si al menos una condición es verdadera
+not puerto == 21 # True si puerto no es 21
+8080 not in puertos_permitidos # True si 8080 NO está en la colección
 ```
 
 ## Git

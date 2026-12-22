@@ -39,3 +39,14 @@
   - El envío deliberado a los primeros 1024 puertos. 
   - En la captura A, la prueba de un TCP scan (SYN, SYN/ACK y ACK) y en la captura B un escaneo "sigiloso" (SYN -> SYN/ACK -> RST). 
   - La duración de la captura (menos de 1 segundo) muestra que fue una ráfaga temporal.
+
+### Tarde (Python: condicionales II)
+- `mar_01_logicos.py`: Salidas
+  - puerto = 443 / Activo: or 443 True | > 0 and < 1024 True | not activo False | in 21, 80 False | not in 21, 80 True | if anidado `bajo y cifrado` 
+  - puerto = 80 / Activo: or 80 True | > 0 and < 1024 True | not activo false | in 21, 80 True | not in 21, 80 False | if anidado, else `bajo y en texto plano`
+  - puerto = 8080 / Inactivo: or 80/443 False | > 0 and < 1024 False | not activo True | inm 21, 80 False | not in 21, 80 True | if anidado, else `inactivo`
+- `mar_02_clasificar.py`: Salidas
+  - Clasificación del primer bucle: 21, 25, 53, 80, 8080 `texto plano` | 22, 443 `cifrado`
+  - input 22 `cifrado`
+  - input 80 `texto plano`
+  - input 9999 `no está en el diccionario`
