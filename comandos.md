@@ -14,6 +14,9 @@ chown ftptest:ftptest prueba.txt # cambia el propietario (owner) y el grupo de p
 ```bash
 ip a 
 ip route | grep default # Default Gateway
+ip neigh # muestra y administra la tabla de vecinos del kernel de Linux
+arp -n # muestra la tabla ARP del sistema (más viejo, obsoleto)
+ip neigh flush all # vacía la caché de vecinos de kernel de Linux
 grep nameserver /etc/resolv.conf # IP del DNS
 dig # consulta servidores DNS 
 nslookup # consulta servidores DNS (mas simple y directo)
@@ -21,6 +24,7 @@ dig -v # muestra la versión instalada de dig
 curl -s -o /dev/null http://example.com # hace una petición HTTP a example.com sin mostrar progreso ni contenido
 ss -tlnp # lista todos los puertos TCP (t) que están abiertos y escuchando (l) conexiones entrantes, en carácter numérico (n) junto con el programa (p) que los está utilizando
 curl -v # modo verbose; imprime en pantalla todo el diálogo que ocurre durante la conexión
+arpsoof -i eth1 -t <objetivo> <host> # realiza un ataque de suplantación ARP para interceptar el tráfico de red entre dos dispositivos en una red local
 ```
 ### Nmap
 ```bash
@@ -81,6 +85,7 @@ ftp.response.code == "" # codigos de respuesta del servidor (220, 230, 530...)
 http.request.method == "GET"
 http.responde.code == 200/404
 http.user_agent contains "curl"
+arp
 ```
 ## Python
 ### Python: entorno y ejecución

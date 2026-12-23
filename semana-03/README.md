@@ -50,3 +50,15 @@
   - input 22 `cifrado`
   - input 80 `texto plano`
   - input 9999 `no está en el diccionario`
+## Miércoles 
+### Mañana (ARP y ARP Spoofing)
+- **Red Interna**: kali `eth1 10.10.10.10/24` | ubuntu server `enp0s8 10.10.10.20/24` | ip neigh: sin entradas en las dos interfaces
+- arp 10.10.10.10 -> 10.10.10.20, `mie-arp-normal.pcapng`:
+  - arp (4) | No. 2 `who has 10.10.10.20?` | No. 3 `10.10.10.20 is at 08:00:27:d3:81:7c`
+  - Sender MAC address PCSystemtec_27:03:3e Sender IP address 10.10.10.10 | Target MAC address: 00:00:00_00:00:00 Target IP address 10.10.10.20 
+  - arp para ICMP (2)
+- arp sppof, `mie-arp-spoof.pcapng`:
+  - arp (15) | `is at 10.10.10.10` (15) 
+  - MAC informada `08:00:27:27:03:3e` | MAC real eth1 `08:00:27:27:03:3e` 
+  - MAC asociada a 10.10.10.10 en ubuntu: `10.10.10.10 dev enp0s8 lladdr 08:00:27:27:03:3e`
+
