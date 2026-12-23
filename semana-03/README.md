@@ -62,3 +62,13 @@
   - MAC informada `08:00:27:27:03:3e` | MAC real eth1 `08:00:27:27:03:3e` 
   - MAC asociada a 10.10.10.10 en ubuntu: `10.10.10.10 dev enp0s8 lladdr 08:00:27:27:03:3e`
 
+### Tarde (Python: funciones)
+- `mie_01_funciones.py`: Salidas
+  - saludar Hola | es_bajo(80) True | es_bajo(8080) False | doble(21) 42 | doble(443) 886 | es_conocido(80) True | es_conocido(8080) False
+  - Diferencia entre es_bajo(80) [print] y doble/es_conocido [return]: `print` solo muestra; la función devuelve None, mientras que `return` devuelve un valor al que llamó la función, y ese valor se puede reutilizar. 
+- `mie_02_nombre_servicios.py`: Salidas
+  - nombre_servicio(22) SSH | nombre_servicio(9999) desconocido
+  - input: 21 FTP | 22 SSH | 9999 desconocido 
+  - input, Nmap lunes: 80 HTTP
+
+

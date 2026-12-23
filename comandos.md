@@ -88,7 +88,7 @@ http.user_agent contains "curl"
 arp
 ```
 ## Python
-### Python: entorno y ejecución
+### Entorno y ejecución
 ```bash
 python3 --version # solo muestra la versión de python3
 which python3 # muestra donde se ubica el directorio de python3
@@ -96,7 +96,7 @@ python3 <archivo>.py # ejecuta un script de python3
 python -m http.server 8080 # levanta un servidor web simple en la máquina local, que sirve por HTTP los archivos de la carpeta donde se ejecuta el comando mediante el puerto 8080
 ```
 
-### Python: funciones y conversiones
+### Tipos y conversiones
 ```bash
 type(variable) # muestra de qué tipo es la variable
 int(paquetes_txt) # convierte la cadena ["4911"] en el entero 4911 
@@ -109,7 +109,7 @@ puerto == 80 or puerto == 443 # devuelve True si el puerto es 80 o 443
 paquetes / duracion # divide dos números y devuelve un decimal
 round(ratio, 2) # redondea a 2 decimales
 ```
-### Python: strings y listas
+### Strings y listas
 ```bash
 # Indexado y slicing
 dominio[0] # devuelve el primer carácter
@@ -133,7 +133,7 @@ puertos.remove(443) # borra el entero 443 de la lista "puertos"
 puertos.sort() # ordena la lista de menor a mayor y la modifica (devuelve None)
 puertos.sort(reverse=True) # ordena la lista de mayor a menor y la modifica (devuelve None)
 ```
-### Python: diccionarios
+### Diccionarios
 ```bash
 servicios = {21: 'FTP', 22: 'SSH', 80: 'HTTP'} # crea un diccionario con pares clave:valor
 print(servicios[21]) # devuelve el valor de la clave 21; si la clave no existe, lanza KeyError
@@ -146,7 +146,7 @@ conteo = {} # diccionario vacío que se usa como contador
 conteo[p] = conteo.get(p, 0) + 1 # suma 1 al contador de p; si p no estaba, arranca desde 0
 ```
 
-### Python: bucles
+### Bucles
 ```bash
 for # inicia el bucle; indica "para cada elemento..."
 in # separa el nombre de la variable de la colección que se recorre
@@ -160,7 +160,7 @@ for i in range(0, 10, 3): # i = 0, 3, 6, 9 (de a 3, el 10 no se incluye)
 for i in range(len(servicios)): # i = 0, 1, 2... hasta la cantidad de elementos
 ```
 
-### Python: condicionales
+### Condicionales
 ```bash
 if puerto == 80: # ejecuta su bloque solo si la condición es verdadera
 elif puerto == 443: # se evalúa solo si las condiciones anteriores fueron falsas; permite encadenar más casos
@@ -171,12 +171,21 @@ if puerto == 22: # if externo: se evalua primero
       print("posible fuerza bruta en SSH")
 #----------------------------#
 ```
-### Python: operadores lógicos
+### Operadores lógicos
 ```bash
 puerto > 100 and puerto < 1000 # True solo si las dos condiciones son verdaderas
 puerto == 80 or puerto == 443 # True si al menos una condición es verdadera
 not puerto == 21 # True si puerto no es 21
 8080 not in puertos_permitidos # True si 8080 NO está en la colección
+```
+
+### Funciones
+```bash
+def nombre(parametros): # define una función; los parámetros son los datos que recibe (puede ser ninguno)
+    return valor # termina la función y devuelve valor a quien la llamó (sin return, devuelve None)
+def doble(numero: # ejemplo: parámetro numero
+    return numero * 2 # devuelve el doble
+resultado = doble(21) # llama a la función con el argumento 21; resultado vale 42
 ```
 
 ## Git
