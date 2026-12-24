@@ -70,5 +70,30 @@
   - nombre_servicio(22) SSH | nombre_servicio(9999) desconocido
   - input: 21 FTP | 22 SSH | 9999 desconocido 
   - input, Nmap lunes: 80 HTTP
-
+## Jueves
+### Mañana (Pcap de malware-traffic-analysis.net)
+- Pcap malicioso: 1 PCAP, 3 HOSTS, AND 1 EXPLOIT KIT (EK), 2014/12/15 | `2014-12-15-traffic-analysis-exercise.pcap`
+- Packets 7074 | Elapsed 00:02:50 | Length 5073018 bytes | Primer paquete 14:09:25 | Último paquete 14:12:16
+- IPv4 Endpoints: 
+  - Top 5: 1. 192.168.204.146 (2,496 paquetes) | 2. 192.168.204.137 (2,297 paquetes) | 3. 192.168.204.139 (2,262 paquetes) | 4. 213.186.33.19 (1,880 paquetes) | 5. 50.57.227.160 (1,375 paquetes)
+- Conversations: 
+  - IPv4, top 3: 1. 192.168.204.137 <-> 213.186.33.19 (2 MB) | 2. 192.168.204.139 <-> 50.57.227.160 (1 MB) | 3. 192.168.204.146 <-> 74.125.232.26 (352 kB)
+  - TCP, top 3: 1. 192.168.204.137 <-> 213.186.33.19 stream index 114 (361 kB) | 2. 192.168.204.137 <-> 213.186.33.19 stream index 108 (355 kB) | 3. 192.168.204.139 <-> 50.57.227.160 stream index 165 (339 kB)
+  - 3 IPs víctimas [`192.168.204.137, 192.168.204.139, 192.168.204.146`] | Displayed `ip.addr == 192.168.204.0/24` (7069)
+- Protocol Hierarchy top 5: 
+  - IPv4, 100% (7069)
+  - TCP, 95.8% (6772)
+  - HTTP, 6.4% (454)
+  - UDP, 3.5% (244)
+  - TLS, 2.7% (188)
+- Consultas DNS (87) | 5 hosts más consultados: 
+  - ROCKETMAN (12)
+  - dns.msftncsi.com (12)
+  - WORKSTATION6 (10)
+  - MYHUMPS-PC (8)
+  - `_apple-mobdev._tcp.local,4c9a0584._sub._apple-mobdev2._tcp.local,_sleep-proxy._udp.local` MULTICAST (4) 
+- DNS sospechosos: 
+  - 965da0c6cdb44e29aedf8546884b509b7268912a.malware.hash.cymru.com | No es sospechoso, sino que es un indicio de una posible investigación de malware. DNS no pudo resolver su dominio: `No such name TXT`
+  - epzqy.iphaeba.eu, nombre con aspecto de generado automáticamente (posible DGA). Consultado por 192.168.204.138, resuelto a 168.235.69.248. Paquetes en conversación: (200)
+ 
 

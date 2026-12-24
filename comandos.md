@@ -8,7 +8,9 @@ systemctl start vsftpd # inicia el servicio FTP vsftpd en segundo plano
 systemctl status vsftpd --no-pager # verifica si el servicio vsftpd está funcionando e imprime el resultado directo sin un visor
 systemctl stop vsftpd # detiene de inmediato el servicio vsftpd
 echo "texto" | sudo tee prueba.txt # escribe "texto" dentro de prueba.txt con permisos de root
-chown ftptest:ftptest prueba.txt # cambia el propietario (owner) y el grupo de prueba.txt al usuario ftptest 
+chown ftptest:ftptest prueba.txt # cambia el propietario (owner) y el grupo de prueba.txt al usuario ftptest
+unzip -P clave archivo.zip # descomprime un archivo ZIP protegido con contraseña (-P)
+file # identifica el tipo real de un archivo
 ```
 ## Red
 ```bash
@@ -47,6 +49,7 @@ wireshark & # interesante, con el "&" puedo abrir wireshark en segundo plano y s
 wireshark --version | head -1 # solo muestra la versión de wireshark
 Statistics -> Capture File Properties # resumen de la captura 
 Statistics -> Conversations -> TCP # muestra una fila por cada conexión distinta (cada combinación IP:puerto <-> IP:puerto)
+Statistics -> Endpoints -> # estadísticas de cada equipo o participante detectado en una captura de red
 click derecho en un paquete -> Follow -> TCP Stream/FTP Stream # abre la conversación completa de ese stream
 ```
 ### Wireshark (filtros)
@@ -64,6 +67,7 @@ tcp.flags.syn == 1 && tcp.flags.ack == 0 # muestra paquetes con SYN activado y A
 tcp.flags.syn == 1 && tcp.flags.ack == 1 # muestra paquetes con SYN y ACK activados
 tcp.stream == N # muestra los paquetes del stream index N
 dns.qry.name == "example.com" # muestra los paquetes DNS cuyo nombre es consultado es "example.com"
+dns.qry.name contains "example" # paquetes DNS que podrían contener "example"
 http
 http.request
 http.response
