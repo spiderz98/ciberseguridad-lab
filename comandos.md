@@ -187,9 +187,12 @@ not puerto == 21 # True si puerto no es 21
 ```bash
 def nombre(parametros): # define una función; los parámetros son los datos que recibe (puede ser ninguno)
     return valor # termina la función y devuelve valor a quien la llamó (sin return, devuelve None)
-def doble(numero: # ejemplo: parámetro numero
+def doble(numero): # ejemplo: parámetro numero
     return numero * 2 # devuelve el doble
 resultado = doble(21) # llama a la función con el argumento 21; resultado vale 42
+def f(parametro=valor): # valor por defecto: se usa si al llamar no se pasa ese argumento (va después de los parámetros sin valor por defecto
+def f(a, b):
+    return a, b # devuelve dos valores como una tupla
 ```
 
 ## Git

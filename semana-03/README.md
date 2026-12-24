@@ -95,5 +95,12 @@
 - DNS sospechosos: 
   - 965da0c6cdb44e29aedf8546884b509b7268912a.malware.hash.cymru.com | No es sospechoso, sino que es un indicio de una posible investigación de malware. DNS no pudo resolver su dominio: `No such name TXT`
   - epzqy.iphaeba.eu, nombre con aspecto de generado automáticamente (posible DGA). Consultado por 192.168.204.138, resuelto a 168.235.69.248. Paquetes en conversación: (200)
- 
+ ### Tarde (Python: funciones II)
+- `jue_01_funciones2.py`: Salidas
+  - es_bajo(80) True | es_bajo(2000) False | es_bajo(2000, limite=3000) True
+  - resultado 'HTTPS', True | nombre, bajo `desconocido False`
+  - type(resultado) `tuple`
+- `jue_02_filtrar_puertos.py`: Salidas
+  - detectados[22, 80, 9999, 443, 3306, 21] -> 22 SSH, 80 HTTP, 443 HTTPS, 21 FTP
+  - detectados-nmap-del-lunes[21, 22, 8080] -> 21 FTP, 22 SSH, 8080 HTTP alternativo
 
