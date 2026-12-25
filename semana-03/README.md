@@ -103,4 +103,37 @@
 - `jue_02_filtrar_puertos.py`: Salidas
   - detectados[22, 80, 9999, 443, 3306, 21] -> 22 SSH, 80 HTTP, 443 HTTPS, 21 FTP
   - detectados-nmap-del-lunes[21, 22, 8080] -> 21 FTP, 22 SSH, 8080 HTTP alternativo
+## Viernes
+### Mañana (Repaso en la VM de ubuntu)
+- `vie-repaso-ubuntu.pcapng`: Packets 85 | Elapsed 00:01:26 | Length 28844 bytes
+  - Handshake TCP HTTP: No. 58 10.10.10.10 / 39470 -> 80 [SYN] | No. 59 10.10.10.20 / 80 -> 39470 [SYN, ACK] | No. 60 10.10.10.10 / 39470 -> 80 [ACK] 
+  - login FTP: No. 10 `Request: USER ****` | No. 14 `Request: PASS ****`
+  - código login: No. 16 `Response: 230 Login succesful.`
+  - HTTP Request: No. 61 | GET / HTTP/1.1 | User-Agent: curl/8.18.0
+  - HTTP Response: No. 65 | Code 200 OK | Server: `Apache/2.4.66 (Ubuntu)`
+  - Paquetes DNS (0)
+#### Filtros usados
+```bash
+tcp.flags.syn
+tcp.stream eq 2 # (Follow TCP Stream)
+ftp.request.command == USER
+ftp.request.command == PASS
+ftp.response.code == 230
+http.request.method == GET
+http.response.code == 200
+dns
+```
+#### Comparación de los dos servidores HTTP (Python y Apache)
+- `vie-repaso-ubuntu-pcapng` y `mie-http-8080` (semana 2) | Diferencias en `response`
+- Python:
+  - HTTP/1.0 
+  - Server `SimpleHTTP/0.6 Python/3.13.11`
+  - Cuando no existe (404) noexiste.html | "File not found" | Connection: close  
+- Apache:
+  - HTTP/1.1 
+  - Server `Apache/2.4.66 (Ubuntu)`
+  - ETag: "29b0-66374e62d8175"
+  - Accept-Ranges: bytes
+  - Vary: Accept-Encoding
+  - Cuando no existe (404) noexiste.html | "Not Found" 
 
