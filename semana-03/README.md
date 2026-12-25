@@ -137,3 +137,7 @@ dns
   - Vary: Accept-Encoding
   - Cuando no existe (404) noexiste.html | "Not Found" 
 
+### Tarde (Python: Integrador condicionales y funciones)
+- `vie_01_clasificador_py`: Salidas
+  - [21, 22, 80, 443, 3306, 8080] | 21: FTP (texto plano) | 22: SSH (cifrado) | 80: HTTP (texto plano) | 443: HTTPS (cifrado) | 3306: desconocido | 8080: HTTP alternativo (texto plano)
+  - Nmap lunes [21, 22, 8080] | 21: FTP (texto plano) | 22: SSH (cifrado) | 8080: HTTP alternativo (texto plano)
