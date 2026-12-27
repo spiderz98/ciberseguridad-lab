@@ -141,3 +141,10 @@ dns
 - `vie_01_clasificador_py`: Salidas
   - [21, 22, 80, 443, 3306, 8080] | 21: FTP (texto plano) | 22: SSH (cifrado) | 80: HTTP (texto plano) | 443: HTTPS (cifrado) | 3306: desconocido | 8080: HTTP alternativo (texto plano)
   - Nmap lunes [21, 22, 8080] | 21: FTP (texto plano) | 22: SSH (cifrado) | 8080: HTTP alternativo (texto plano)
+## Sábado
+### Noche (Informe)
+- Captura: `2015-01-09-traffic-analysis-exercise.pcap` | Packets 503 | Length 450151 bytes | Elapsed 00:01:40
+- Víctima: 192.168.204.137 
+- Informe completado: [informe-sabado.md](informe-sabado.md)
+
+
