@@ -28,6 +28,8 @@ ss -tlnp # lista todos los puertos TCP (t) que están abiertos y escuchando (l) 
 curl -v # modo verbose; imprime en pantalla todo el diálogo que ocurre durante la conexión
 arpsoof -i eth1 -t <objetivo> <host> # realiza un ataque de suplantación ARP para interceptar el tráfico de red entre dos dispositivos en una red local
 ```
+### Firewall / OPNsense
+
 ### Nmap
 ```bash
 nmap IP # revisa los 1000 puertos más comunes y muestra el estado de cada uno
