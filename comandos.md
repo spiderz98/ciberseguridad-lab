@@ -197,6 +197,15 @@ def f(a, b):
     return a, b # devuelve dos valores como una tupla
 ```
 
+### Archivos
+```bash
+open(notas.txt, 'w') # abre el archivo para escribir; lo crea si no existe y lo vacía si ya existe
+open(notas.txt, 'r') # abre el archivo para leer (modo por defecto); si no existe, lanza FileNotFoundError
+with open(notas.txt, 'r') as f: # abre el archivo y lo cierra solo al terminar el bloque indentado 
+     contenido = f.read() # devuelve todo el contenido del archivo como un único string
+with open(notas.txt, 'w') as f: 
+     f.write('Primera linea\n') # escribe una string en el archivo y agrega un salto de línea (no lo hace sólo)
+```
 ## Git
 ```bash
 git pull  
