@@ -3,7 +3,6 @@
 - Versión OPNsense 26.7
 - Red interna `lanfw`
 - LAN `em1 192.168.50.1/24`
-- WAN `em0 10.0.2.15/24`
 - Roles de las VM:
   - Kali: cliente web | `eth2 192.168.50.11/24`
   - Ubuntu Server: cliente de pruebas de red | `enp0s9 192.168.50.10/24`
@@ -18,3 +17,18 @@
   - (contenido) {21:FTP, 22:SSH, 25:SMTP, 53:DNS, 80:HTTP, 443:HTTPS, 8080:HTTP alternativo}
   - (lineas) ['21:FTP', '22:SSH', '25:SMTP', '53:DNS', '80:HTTP', '443:HTTPS', '8080:HTTP alternativo', '']
   - len(lineas) 8 | Hay 8 líneas a pesar de que hay 7 servicios debido al salto de linea en `lineas = f.read().split("`**\n**`")`
+## Martes
+### Mañana (DHCP y NAT)
+- `http://192.168.50.1` certificado no confiable (autofirmado) 
+- WAN `em0 dhcp 10.0.2.15/24 up`
+- Kea DHCPv4 | Rango configurado `192.168.50.100 - 192.168.50.200`
+  - IP Kali `192.168.50.100/24`
+  - IP Ubuntu Server `192.168.50.101/24`
+  - Gateway 192.168.50.0 | DNS 192.168.50.1
+- Firewall Source NAT, reglas generadas automáticamente
+  - WAN | IPv4 | Protocol * | Src LAN network, Loopback network | Port * | Dst * | Port 500 | Translate Source IP WAN address | Translate Source Port * | Description Auto created rule for ISAKMP
+  - WAN | IPv4 | Protocol * | Src LAN network, Loopback network | Port * | Dst * | Port * | Translate Source IP WAN address | Translate Source Port * | Description Auto created rule
+- ping 8.8.8.8 | 4 packets transmitted, 4 received | rtt min/avg/max/mdev = 12.254/12.485/12.881/0.244 ms
+- ping google.com (142.251.128.110) | 4 packets transmitted, 4 received | rtt min/avg/max/mdev = 13.196/13.610/13.901/0.268 ms
+- curl `"http_code"` https://www.kali.org | 200
+

@@ -29,6 +29,10 @@ curl -v # modo verbose; imprime en pantalla todo el diálogo que ocurre durante 
 arpsoof -i eth1 -t <objetivo> <host> # realiza un ataque de suplantación ARP para interceptar el tráfico de red entre dos dispositivos en una red local
 ```
 ### Firewall / OPNsense
+```bash
+Services -> Kea DHCP -> Kea DHCPv4 # permite configurar un servidor DHCPv4 para las interfaces
+Firewall -> NAT -> Source NAT # lista reglas por las interfaces de salida
+```
 
 ### Nmap
 ```bash
