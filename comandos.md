@@ -14,10 +14,11 @@ file # identifica el tipo real de un archivo
 ```
 ## Red
 ```bash
-ip a 
-ip route | grep default # Default Gateway
+ip a # muestra todas las interfaces de red del sistema junto con sus direcciones IPv4/IPv6, máscaras, direcciones MAC y estados de conexión
+ip route # muestra la tabla de rutas: por donde sale el tráfico según el destino
+ip route | grep default # muestra el Default Gateway
 ip neigh # muestra y administra la tabla de vecinos del kernel de Linux
-arp -n # muestra la tabla ARP del sistema (más viejo, obsoleto)
+arp -n # muestra la tabla ARP del sistema (más viejo y obsoleto)
 ip neigh flush all # vacía la caché de vecinos de kernel de Linux
 grep nameserver /etc/resolv.conf # IP del DNS
 dig # consulta servidores DNS 
@@ -27,6 +28,9 @@ curl -s -o /dev/null http://example.com # hace una petición HTTP a example.com 
 ss -tlnp # lista todos los puertos TCP (t) que están abiertos y escuchando (l) conexiones entrantes, en carácter numérico (n) junto con el programa (p) que los está utilizando
 curl -v # modo verbose; imprime en pantalla todo el diálogo que ocurre durante la conexión
 arpsoof -i eth1 -t <objetivo> <host> # realiza un ataque de suplantación ARP para interceptar el tráfico de red entre dos dispositivos en una red local
+dhclient -r <interfaz> # libera (release) la dirección IP que el cliente DHCP obtuvo para esa interfaz
+dhclient -v <interfaz> # solicita una IP nueva al servidor DHCP en modo verbose: muestra el intercambio completo (DHCPDISCOVER, DHCPOFFER...)
+resolvectl status # muestra el estado de la resolución DNS: qué servidores DNS usa cada interfaz, el dominio de búsqueda y si hay DNSSEC activo
 ```
 ### Firewall / OPNsense
 ```bash
@@ -135,6 +139,7 @@ dominio.find("kali") # devuelve la posición donde empieza "kali" (-1 si no est�
 dominio.replace("www.", "") # devuelve el string con "www." reemplazado por nada
 dominio.split(".") # devuelve una lista con las partes separadas por "."
 f"Dominio: {dominio}" #  arma un string insertando el valor de la variable dominio
+linea.strip() # quita los espacios y saltos de línea del principio y del final. Se usa para limpiar cada línea leída
 
 # Listas
 puertos = [80, 443] # los corchetes definen una lista; acá, "puertos" de dos enteros (int)
@@ -205,10 +210,12 @@ def f(a, b):
 ```bash
 open(notas.txt, 'w') # abre el archivo para escribir; lo crea si no existe y lo vacía si ya existe
 open(notas.txt, 'r') # abre el archivo para leer (modo por defecto); si no existe, lanza FileNotFoundError
+open(notas.txt, 'a') # abre en modo append. Escribe al final sin borrar lo que ya había; si el archivo no existe, lo crea
 with open(notas.txt, 'r') as f: # abre el archivo y lo cierra solo al terminar el bloque indentado 
      contenido = f.read() # devuelve todo el contenido del archivo como un único string
 with open(notas.txt, 'w') as f: 
      f.write('Primera linea\n') # escribe una string en el archivo y agrega un salto de línea (no lo hace sólo)
+f.readlines() # devuelve todas las líneas como una lista de strings, y cada una conserva su "\n" al final
 ```
 ## Git
 ```bash

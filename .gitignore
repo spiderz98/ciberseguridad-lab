@@ -1,3 +1,4 @@
 *.pcap
 *.pcapng
 capturas/\
+semana-04/python/*.txt

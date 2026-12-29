@@ -32,3 +32,14 @@
 - ping google.com (142.251.128.110) | 4 packets transmitted, 4 received | rtt min/avg/max/mdev = 13.196/13.610/13.901/0.268 ms
 - curl `"http_code"` https://www.kali.org | 200
 
+### Tarde (Python: archivos II)
+- `mar_01_archivos2.py`: Salidas
+  - print(lineas) ['Primera nota\n', 'Primer nota\n', 'Segunda nota\n', 'Tercera nota\n']
+  - Diferencias entre imprimir con `strip()` y sin: con strip hay una linea de espacio por cada string
+  - Lineas primer ejecución (4) | Segunda ejecución (7)
+- `mar_02_archivo2.py`
+  - Nota 1: opnsense es una plataforma de enrutamiento y firewall
+  - Nota 2: opnsense está basado en FreeBSD
+  - Nota 3: instalé la versión 26.7
+  - En la tercera corrida muestra las 3 notas.
+
