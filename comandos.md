@@ -27,7 +27,7 @@ dig -v # muestra la versión instalada de dig
 curl -s -o /dev/null http://example.com # hace una petición HTTP a example.com sin mostrar progreso ni contenido
 ss -tlnp # lista todos los puertos TCP (t) que están abiertos y escuchando (l) conexiones entrantes, en carácter numérico (n) junto con el programa (p) que los está utilizando
 curl -v # modo verbose; imprime en pantalla todo el diálogo que ocurre durante la conexión
-arpsoof -i eth1 -t <objetivo> <host> # realiza un ataque de suplantación ARP para interceptar el tráfico de red entre dos dispositivos en una red local
+arpspoof -i eth1 -t <objetivo> <host> # realiza un ataque de suplantación ARP para interceptar el tráfico de red entre dos dispositivos en una red local
 dhclient -r <interfaz> # libera (release) la dirección IP que el cliente DHCP obtuvo para esa interfaz
 dhclient -v <interfaz> # solicita una IP nueva al servidor DHCP en modo verbose: muestra el intercambio completo (DHCPDISCOVER, DHCPOFFER...)
 resolvectl status # muestra el estado de la resolución DNS: qué servidores DNS usa cada interfaz, el dominio de búsqueda y si hay DNSSEC activo
@@ -36,6 +36,8 @@ resolvectl status # muestra el estado de la resolución DNS: qué servidores DNS
 ```bash
 Services -> Kea DHCP -> Kea DHCPv4 # permite configurar un servidor DHCPv4 para las interfaces
 Firewall -> NAT -> Source NAT # lista reglas por las interfaces de salida
+Firewall -> Rules -> LAN 
+Firewall -> Log Files -> Live view
 ```
 
 ### Nmap

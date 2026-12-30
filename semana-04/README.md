@@ -42,4 +42,15 @@
   - Nota 2: opnsense está basado en FreeBSD
   - Nota 3: instalé la versión 26.7
   - En la tercera corrida muestra las 3 notas.
-
+## Miércoles 
+### Mañana (Firewall: denegar por defecto)
+- Reglas listadas en LAN por defecto:
+  - IPv4 | Protocol * | Src Lan network | Port * | Dst * | Port * | Gateway * | Description Default allow LAN to any rule | Action `Pass` 
+  - IPv6 | Protocol * | Src Lan network | Port * | Dst * | Port * | Gateway * | Description Default allow LAN IPv6 to any rule | Action `Pass`
+- Deshabilitada la regla por defecto de IPv4 LAN, captura `mie-bloqueado.pcapng`:
+  - icmp (4) | `[No response seen]`
+  - tcp.syn (20) | Sin SYN/ACK, solo `[TCP Retransmission]`
+- Creada las reglas para permitir `ICMP, UDP y TCP (53)`
+  - icmp 192.168.50.1 Funciona
+  - dig @192.168.50.1 kali.org Funciona
+  - curl http_code google.com No funciona
