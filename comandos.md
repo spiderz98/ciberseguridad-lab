@@ -36,8 +36,8 @@ resolvectl status # muestra el estado de la resolución DNS: qué servidores DNS
 ```bash
 Services -> Kea DHCP -> Kea DHCPv4 # permite configurar un servidor DHCPv4 para las interfaces
 Firewall -> NAT -> Source NAT # lista reglas por las interfaces de salida
-Firewall -> Rules -> LAN 
-Firewall -> Log Files -> Live view
+Firewall -> Rules -> LAN  # administra las reglas de filtrado aplicadas a la interfaz LAN (tráfico que entra al firewall desde la red local)
+Firewall -> Log Files -> Live view # vista en tiempo real del registro del firewall (pf)
 ```
 
 ### Nmap
@@ -105,7 +105,7 @@ arp
 ```
 ## Python
 ### Entorno y ejecución
-```bash
+```python
 python3 --version # solo muestra la versión de python3
 which python3 # muestra donde se ubica el directorio de python3
 python3 <archivo>.py # ejecuta un script de python3
@@ -113,7 +113,7 @@ python -m http.server 8080 # levanta un servidor web simple en la máquina local
 ```
 
 ### Tipos y conversiones
-```bash
+```python
 type(variable) # muestra de qué tipo es la variable
 int(paquetes_txt) # convierte la cadena ["4911"] en el entero 4911 
 str(puerto) # convierte el entero 53 en la cadena "53"
@@ -126,7 +126,7 @@ paquetes / duracion # divide dos números y devuelve un decimal
 round(ratio, 2) # redondea a 2 decimales
 ```
 ### Strings y listas
-```bash
+```python
 # Indexado y slicing
 dominio[0] # devuelve el primer carácter
 dominio[-1] # devuelve el último carácter
@@ -151,7 +151,7 @@ puertos.sort() # ordena la lista de menor a mayor y la modifica (devuelve None)
 puertos.sort(reverse=True) # ordena la lista de mayor a menor y la modifica (devuelve None)
 ```
 ### Diccionarios
-```bash
+```python
 servicios = {21: 'FTP', 22: 'SSH', 80: 'HTTP'} # crea un diccionario con pares clave:valor
 print(servicios[21]) # devuelve el valor de la clave 21; si la clave no existe, lanza KeyError
 servicios[53] = "DNS" # agrega la clave 53 al valor "DNS" (si la clave ya existía, reemplaza su valor)
@@ -164,7 +164,7 @@ conteo[p] = conteo.get(p, 0) + 1 # suma 1 al contador de p; si p no estaba, arra
 ```
 
 ### Bucles
-```bash
+```python
 for # inicia el bucle; indica "para cada elemento..."
 in # separa el nombre de la variable de la colección que se recorre
 for p in puertos: # recorre la lista: en cada vuelta, p toma el valor del siguiente elemento
@@ -178,7 +178,7 @@ for i in range(len(servicios)): # i = 0, 1, 2... hasta la cantidad de elementos
 ```
 
 ### Condicionales
-```bash
+```python
 if puerto == 80: # ejecuta su bloque solo si la condición es verdadera
 elif puerto == 443: # se evalúa solo si las condiciones anteriores fueron falsas; permite encadenar más casos
 else: # se ejecuta si ninguna de las condiciones anteriores se cumplió. No lleva condición
@@ -189,7 +189,7 @@ if puerto == 22: # if externo: se evalua primero
 #----------------------------#
 ```
 ### Operadores lógicos
-```bash
+```python
 puerto > 100 and puerto < 1000 # True solo si las dos condiciones son verdaderas
 puerto == 80 or puerto == 443 # True si al menos una condición es verdadera
 not puerto == 21 # True si puerto no es 21
@@ -197,7 +197,7 @@ not puerto == 21 # True si puerto no es 21
 ```
 
 ### Funciones
-```bash
+```python
 def nombre(parametros): # define una función; los parámetros son los datos que recibe (puede ser ninguno)
     return valor # termina la función y devuelve valor a quien la llamó (sin return, devuelve None)
 def doble(numero): # ejemplo: parámetro numero
@@ -209,7 +209,7 @@ def f(a, b):
 ```
 
 ### Archivos
-```bash
+```python
 open(notas.txt, 'w') # abre el archivo para escribir; lo crea si no existe y lo vacía si ya existe
 open(notas.txt, 'r') # abre el archivo para leer (modo por defecto); si no existe, lanza FileNotFoundError
 open(notas.txt, 'a') # abre en modo append. Escribe al final sin borrar lo que ya había; si el archivo no existe, lo crea
@@ -218,6 +218,15 @@ with open(notas.txt, 'r') as f: # abre el archivo y lo cierra solo al terminar e
 with open(notas.txt, 'w') as f: 
      f.write('Primera linea\n') # escribe una string en el archivo y agrega un salto de línea (no lo hace sólo)
 f.readlines() # devuelve todas las líneas como una lista de strings, y cada una conserva su "\n" al final
+```
+
+### Manejo de errores (error handling)
+```python
+try: # inicia el bloque con el código que podría fallar
+except FileNotFoundError: # se ejecuta si el try falló porque el archivo no existe
+except ValueError: # se ejecuta si el try falló por un valsor inválido, por ejemplo int('hola')
+else: # se ejecuta solo si el try no lanzó ningún error
+finally: # se ejecuta siempre, haya habido error o no (útil para limpiar o cerrar cosas) 
 ```
 ## Git
 ```bash

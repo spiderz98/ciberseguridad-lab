@@ -54,3 +54,12 @@
   - icmp 192.168.50.1 Funciona
   - dig @192.168.50.1 kali.org Funciona
   - curl http_code google.com No funciona
+
+### Tarde (Python: try/except)
+- `mie_01_excepciones.py`: Salidas
+  - Casos en los que se ejecuta else: `puerto = int('443')`
+  - Casos en los que **no** se ejecuta else: `contenido = f.read()` | `puerto = int('abc')`
+- `mie_02_leer_archivo.py`: Salidas
+  - notas.txt | Contenido: Se sobrescribio todo Fin del programa
+  - no_existe.txt | No encontré el archivo "no_noexiste.txt" Fin del programa
+  - ../README.md | Contenido: (este mismo archivo) Fin del programa
