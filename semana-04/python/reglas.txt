@@ -1,0 +1,8 @@
+TCP 80 pass
+TCP 443 pass
+TCP 21 pass
+TCP 22 pass
+TCP 23 block
+UDP 53 pass
+ICMP * pass
+TCP 3389 block

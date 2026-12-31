@@ -63,7 +63,8 @@
   - notas.txt | Contenido: Se sobrescribio todo Fin del programa
   - no_existe.txt | No encontré el archivo "no_noexiste.txt" Fin del programa
   - ../README.md | Contenido: (este mismo archivo) Fin del programa
-## Jueves (Reglas por puerto y protocolo)
+## Jueves 
+### Mañana (Reglas por puerto y protocolo)
 - ping 192.168.50.1 Funciona
 - Regla, TCP Dst Port 80 Allow:
   - curl --interface eth2 `http://neverssl.com` 200
@@ -72,4 +73,11 @@
   - curl --interface eth2 `https://www.kali.org` 200
 - NAT simple de VirtualBox aísla VMs entre sí, se necesitaría NAT Network o una zona adicional para exponer un servicio propio a través del firewall.
 
+### Python (Archivos + try/except combinados)
+- `jue_01_reglas.py`:
+  - Salida en pantalla: Permitidas: - TCP 80, 443, 21, 22, 53 / - UDP 53 / - ICMP * | Bloqueadas: - TCP 23, 3389 | Procesamiento terminado 
+  - Salida en resultados.txt: PERMITIDAS TCP 80, 443, 21, 22, UDP 53, ICMP * | BLOQUEADAS TCP 23, 3389
+- `jue_02_mis_reglas.py`: Salida en pantalla
+  - TCP 80, 443, UDP 53: permitido 
+  - TCP 21, 22: bloqueado
 
