@@ -63,3 +63,13 @@
   - notas.txt | Contenido: Se sobrescribio todo Fin del programa
   - no_existe.txt | No encontré el archivo "no_noexiste.txt" Fin del programa
   - ../README.md | Contenido: (este mismo archivo) Fin del programa
+## Jueves (Reglas por puerto y protocolo)
+- ping 192.168.50.1 Funciona
+- Regla, TCP Dst Port 80 Allow:
+  - curl --interface eth2 `http://neverssl.com` 200
+  - curl --interface eth2 `https://www.kali.org` 000
+- Regla, TCP Dst Port 443 Allow:
+  - curl --interface eth2 `https://www.kali.org` 200
+- NAT simple de VirtualBox aísla VMs entre sí, se necesitaría NAT Network o una zona adicional para exponer un servicio propio a través del firewall.
+
+
