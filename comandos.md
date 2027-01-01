@@ -102,6 +102,7 @@ http.responde.code == 200/404
 http.user_agent contains "curl"
 arp
 ```
+
 ## Python
 ### Entorno y ejecución
 ```python
@@ -110,7 +111,6 @@ which python3 # muestra donde se ubica el directorio de python3
 python3 <archivo>.py # ejecuta un script de python3
 python -m http.server 8080 # levanta un servidor web simple en la máquina local, que sirve por HTTP los archivos de la carpeta donde se ejecuta el comando mediante el puerto 8080
 ```
-
 ### Tipos y conversiones
 ```python
 type(variable) # muestra de qué tipo es la variable
@@ -124,7 +124,7 @@ puerto == 80 or puerto == 443 # devuelve True si el puerto es 80 o 443
 paquetes / duracion # divide dos números y devuelve un decimal
 round(ratio, 2) # redondea a 2 decimales
 ```
-### Strings y listas
+### Strings 
 ```python
 # Indexado y slicing
 dominio[0] # devuelve el primer carácter
@@ -141,8 +141,9 @@ dominio.replace("www.", "") # devuelve el string con "www." reemplazado por nada
 dominio.split(".") # devuelve una lista con las partes separadas por "."
 f"Dominio: {dominio}" #  arma un string insertando el valor de la variable dominio
 linea.strip() # quita los espacios y saltos de línea del principio y del final. Se usa para limpiar cada línea leída
-
-# Listas
+```
+### Listas
+```python
 puertos = [80, 443] # los corchetes definen una lista; acá, "puertos" de dos enteros (int)
 puertos.append(53) # añade el entero 53 a la lista "puertos"
 puertos.remove(443) # borra el entero 443 de la lista "puertos"
@@ -152,7 +153,7 @@ puertos.sort(reverse=True) # ordena la lista de mayor a menor y la modifica (dev
 ### Diccionarios
 ```python
 servicios = {21: 'FTP', 22: 'SSH', 80: 'HTTP'} # crea un diccionario con pares clave:valor
-print(servicios[21]) # devuelve el valor de la clave 21; si la clave no existe, lanza KeyError
+print(servicios[21]) # devuelve el valor de la clave 21 ('FTP'); si la clave no existe, lanza KeyError
 servicios[53] = "DNS" # agrega la clave 53 al valor "DNS" (si la clave ya existía, reemplaza su valor)
 servicios.get(80) # devuelve el valor de la clave 80; si no existe, devuelve None en vez de error
 servicios.keys() # devuelve las claves del diccionario (21, 22, 80)
@@ -161,21 +162,20 @@ servicios.items() # devuelve los pares [(21, 'FTP'), (22 'SSH'), (80: 'HTTP')]
 conteo = {} # diccionario vacío que se usa como contador
 conteo[p] = conteo.get(p, 0) + 1 # suma 1 al contador de p; si p no estaba, arranca desde 0
 ```
-
 ### Bucles
 ```python
 for # inicia el bucle; indica "para cada elemento..."
 in # separa el nombre de la variable de la colección que se recorre
-for p in puertos: # recorre la lista: en cada vuelta, p toma el valor del siguiente elemento
+continue # salta el resto de la vuelta actual de un bucle y pasa directamente a la siguiente
+for p in puertos: # recorre la lista: en cada vuelta, p toma el valor del siguiente puerto
     print(p) # el bloque indentado (3 espacios) se repite en cada vuelta
-for puerto, nombre in servicios.items(): # en cada vuelta, puerto toma la clave, y nombre el valor
-    print(f"{puerto} -> {nombre}")
+for puerto, nombre in servicios.items(): # en cada vuelta, puerto y nombre toman el par clave-valor de "servicios"
+    print(f"{puerto} -> {nombre}") # si por ejemplo 21: 'FTP' -> el print dará como resultado 21 FTP
 for i in range(5): # repite 5 veces con i = 0, 1, 2, 3, 4
 for i in range(2, 6): # i = 2, 3, 4, 5 (empieza en 2, el 6 no se incluye)
 for i in range(0, 10, 3): # i = 0, 3, 6, 9 (de a 3, el 10 no se incluye)
 for i in range(len(servicios)): # i = 0, 1, 2... hasta la cantidad de elementos
 ```
-
 ### Condicionales
 ```python
 if puerto == 80: # ejecuta su bloque solo si la condición es verdadera
@@ -194,39 +194,52 @@ puerto == 80 or puerto == 443 # True si al menos una condición es verdadera
 not puerto == 21 # True si puerto no es 21
 8080 not in puertos_permitidos # True si 8080 NO está en la colección
 ```
-
 ### Funciones
 ```python
-def nombre(parametros): # define una función; los parámetros son los datos que recibe (puede ser ninguno)
-    return valor # termina la función y devuelve valor a quien la llamó (sin return, devuelve None)
-def doble(numero): # ejemplo: parámetro numero
-    return numero * 2 # devuelve el doble
-resultado = doble(21) # llama a la función con el argumento 21; resultado vale 42
-def f(parametro=valor): # valor por defecto: se usa si al llamar no se pasa ese argumento (va después de los parámetros sin valor por defecto
-def f(a, b):
-    return a, b # devuelve dos valores como una tupla
+def nombre-de-la-función(parametros): # define una función; los parámetros son una variable local, todavía no tienen un valor concreto porque la función no se ejecutó (puede ser ninguna ())
+    return parametros # termina la función y devuelve la variable local a quien la llamó (sin return, devuelve None)
+#---# Ejemplo
+def doble(numero): # define la función "doble" con la variable "numero"
+    return numero * 2 #  multiplica el valor que contiene la variable "numero" por 2 y entrega el resultado a quien llamó la función (doble)
+resultado = doble(21) # llama a la función doble con el argumento 21 en "numero"; resultado vale 42 (21 * 2)
+#---# 
+def f(parametro=valor): # valor por defecto; se usa si al llamar no se le asigna un argumento (va después de los parámetros sin valor por defecto)
+#---# Ejemplo
+def saludar(nombre="Usuario"): # define la función saludar con la variable local "nombre", y "Usuario" como valor por defecto
+    return f"Hola, {nombre}" # al invocar "saludar", devolverá por defecto "Hola, {nombre}" solo si no se le proporciona un valor al parámetro
+print(saludar()) # al no proporcionar un valor al parámetro, mostrara el valor devuelto por defecto: Hola, Usuario
+print(saludar(JohnDoe)) # parámetro proporcionado a "saludar", resultado: "Hola, JohnDoe"
+#---#
+def f(a, b): # recibe dos parámetros (a y b) 
+    return a, b # devuelve ambos valores 
+#---# Ejemplo
+def coordenadas(x, y)
+    return x, y
+resultado = coordenadas(10, 20) # almacena los valores 10 y 20 en cada parámetro de izquierda a derecha (x=10, y=20)
+print(resultado) # el resultado está en paréntesis "(10, 20)" ya que python devuelve ambos valores asignados en una tupla
+#---# 
 ```
-
 ### Archivos
 ```python
 open(notas.txt, 'w') # abre el archivo para escribir; lo crea si no existe y lo vacía si ya existe
 open(notas.txt, 'r') # abre el archivo para leer (modo por defecto); si no existe, lanza FileNotFoundError
 open(notas.txt, 'a') # abre en modo append. Escribe al final sin borrar lo que ya había; si el archivo no existe, lo crea
 with open(notas.txt, 'r') as f: # abre el archivo y lo cierra solo al terminar el bloque indentado 
-     contenido = f.read() # devuelve todo el contenido del archivo como un único string
+     contenido = f.read() # guarda todo el contenido de notas.txt en la variable "contenido"
 with open(notas.txt, 'w') as f: 
      f.write('Primera linea\n') # escribe una string en el archivo y agrega un salto de línea (no lo hace sólo)
 f.readlines() # devuelve todas las líneas como una lista de strings, y cada una conserva su "\n" al final
 ```
-
 ### Manejo de errores (error handling)
 ```python
 try: # inicia el bloque con el código que podría fallar
 except FileNotFoundError: # se ejecuta si el try falló porque el archivo no existe
 except ValueError: # se ejecuta si el try falló por un valsor inválido, por ejemplo int('hola')
+except IndexError: # se ejecuta si se intenta acceder a un índice inexistente de una lista o string
 else: # se ejecuta solo si el try no lanzó ningún error
 finally: # se ejecuta siempre, haya habido error o no (útil para limpiar o cerrar cosas) 
 ```
+
 ## Git
 ```bash
 git pull  

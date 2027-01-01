@@ -6,3 +6,5 @@ TCP 23 block
 UDP 53 pass
 ICMP * pass
 TCP 3389 block
+TCP
+

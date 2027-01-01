@@ -99,7 +99,12 @@
 - Repaso: `2014-12-15-traffic-analysis-exercise.pcap`, identificar víctima:
   - Filtro `ip.addr == 192.168.204.0/24` (a simple vista hay muchos paquetes apuntando a la subred 192.168.204.0) 
   - Conversations: aparecen 192.168.204.146, 192.168.204.139 y 192.168.204.137 como actores principales
-  - En Endpoints comparten la misma ubicación y también son los 3 con mayor tráfico (2.496 / 2,297 / 2,262 paquetes para cada una)
+  - En endpoints comparten la misma ubicación y también son los 3 con mayor tráfico (2.496 / 2,297 / 2,262 paquetes para cada uno)
 - Creada plantilla del informe del sábado
 
-
+### Tarde (Python: script integrador)
+- `vie_01_verificador.py`: Salidas
+  - En pantalla: TCP 80, 443, 21, 22, / UDP 53 / ICMP * [PERMITE] | TCP 23, 3389 [BLOQUEA] | Verificación terminada
+  - La salida en `verificados.txt` es lo mismo a la salida en pantalla, sin `Verificación terminada`
+  - Al agregar una linea vacía [`TCP`] en `reglas.txt`:
+    - `Linea invalida, se omite: TCP`
