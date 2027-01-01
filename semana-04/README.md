@@ -73,11 +73,33 @@
   - curl --interface eth2 `https://www.kali.org` 200
 - NAT simple de VirtualBox aísla VMs entre sí, se necesitaría NAT Network o una zona adicional para exponer un servicio propio a través del firewall.
 
-### Python (Archivos + try/except combinados)
+### Tarde (Python: archivos + try/except combinados)
 - `jue_01_reglas.py`:
   - Salida en pantalla: Permitidas: - TCP 80, 443, 21, 22, 53 / - UDP 53 / - ICMP * | Bloqueadas: - TCP 23, 3389 | Procesamiento terminado 
   - Salida en resultados.txt: PERMITIDAS TCP 80, 443, 21, 22, UDP 53, ICMP * | BLOQUEADAS TCP 23, 3389
 - `jue_02_mis_reglas.py`: Salida en pantalla
   - TCP 80, 443, UDP 53: permitido 
   - TCP 21, 22: bloqueado
+## Viernes
+### Mañana (Repaso de anomalías + primera prueba con la DMZ)
+- Creada DMZ, IP `192.168.60.10` | Ping respondido (desde OPNsense)
+- nmap 192.168.60.10 (Scan sigiloso) | Captura [desde `eth2`] `vie-nmap-dmz.pcapng`:
+  - open 21/tcp:ftp, 22/tcp:ssh, 80/tcp:http
+  - Filtro usado para chequear puertos abiertos `tcp.port == 21/22/80` | Secuencia:
+    - kali.local 39924 -> 21 [SYN] | 192.168.60.10 21 -> 39924 [SYN, ACK] | kali.local 39924 -> 21 [RST]
+    - kali.local 39924 -> 22 [SYN] | 192.168.60.10 22 -> 39924 [SYN, ACK] | kali.local 39924 -> 22 [RST]
+    - kali.local 39924 -> 80 [SYN] | 192.168.60.10 80 -> 39924 [SYN, ACK] | kali.local 39924 -> 80 [RST]
+  - Secuencia en puerto cerrado:
+    - kali.local 39924 -> 139 [SYN] | 192.168.60.10 139 -> 39924 [RST, ACK] 
+- ARP (ip neigh flush all) | `Who has 192.168.50.1? Tell 192.168.50.100` -> `192.168.50.1 is at 08:00:27:6e:27:e3`
+  - Filtro `arp` 
+  - Diferencia entre una respuesta ARP legítima y una de ARP Spoofing:
+    - Los ARP spoofeados no tienen petición previa, solo son respuestas 
+    - En el spoof, las respuestas son muchas (15) a comparación del legítimo que es una sola petición y respuesta
+- Repaso: `2014-12-15-traffic-analysis-exercise.pcap`, identificar víctima:
+  - Filtro `ip.addr == 192.168.204.0/24` (a simple vista hay muchos paquetes apuntando a la subred 192.168.204.0) 
+  - Conversations: aparecen 192.168.204.146, 192.168.204.139 y 192.168.204.137 como actores principales
+  - En Endpoints comparten la misma ubicación y también son los 3 con mayor tráfico (2.496 / 2,297 / 2,262 paquetes para cada una)
+- Creada plantilla del informe del sábado
+
 

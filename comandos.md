@@ -66,15 +66,14 @@ click derecho en un paquete -> Follow -> TCP Stream/FTP Stream # abre la convers
 ```
 ### Wireshark (filtros)
 ```bash
-port 53
-host DNS
 udp.port == 53
-ip.addr == IP_VM
+ip.addr == 192.168.1.1
+ip.addr == 192.168.204.0/24 # muestra todos los paquetes dentro de la subred [204]
 tcp.port == 443
 tcp.port == 80 
-dns && ip.addr == DNS
-!dns # muestra todos los paquetes que no son DNS y oculta los DNS
-tcp.flags.syn == 1 # muestra los paquetes con el flag SYN activado
+dns && ip.addr == 1.1.1.1 
+!dns # muestra todos los paquetes que no son DNS 
+tcp.flags.syn == 1 # muestra los paquetes con el flag SYN 
 tcp.flags.syn == 1 && tcp.flags.ack == 0 # muestra paquetes con SYN activado y ACK desactivado
 tcp.flags.syn == 1 && tcp.flags.ack == 1 # muestra paquetes con SYN y ACK activados
 tcp.stream == N # muestra los paquetes del stream index N

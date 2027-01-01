@@ -2,11 +2,23 @@
 The Long Path
 
 ## Entorno
-- VM: Kali Linux
-- VM: Ubuntu Server
-- Wireshark: 4.6.3
-- Python: 3.14.10
+
+| Categoría | Sistema | Función |
+|---|---|---|
+| Administración y cliente web | Kali Linux | Administración del laboratorio, pruebas de seguridad, análisis de servicios y cliente web (OPNsense). |
+| Pruebas de red | Ubuntu Server | Ejercicios de configuración, diagnóstico y análisis de redes. |
+| Firewall | OPNsense | Enrutamiento, segmentación de redes y aplicación de reglas de firewall. |
+| DMZ | Debian Server | Alojamiento de servicios y pruebas de acceso desde otras redes. |
+
+### Herramientas y tecnologías
+| Herramienta | Versión |
+|---|---|
+| Wireshark | 4.6.3 | 
+| Python | 3.14.10 |
+
+## Información del proyecto
 - Inicio del plan: 07/12/2026
+- Entorno de virtualización: Oracle VM VirtualBox
 
 ## Índice 
 ### Mes 1
