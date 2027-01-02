@@ -25,3 +25,6 @@ The Long Path
 - [Semana 01: Wireshark I | Python básico](semana-01/README.md)
 - [Semana 02: Wireshark II, protocolos | Python: listas, diccionarios y bucles](semana-02/README.md)
 - [Semana 03: Wireshark III, anomalías | Python: condicionales y funciones](semana-03/README.md)
+- [Semana 04: Firewall I (OPNsense) | Python: archivos y excepciones](semana-04/README.md)
+
+

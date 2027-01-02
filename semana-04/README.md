@@ -108,3 +108,9 @@
   - La salida en `verificados.txt` es lo mismo a la salida en pantalla, sin `Verificación terminada`
   - Al agregar una linea vacía [`TCP`] en `reglas.txt`:
     - `Linea invalida, se omite: TCP`
+## Sábado
+- Archivo `sab-verificacion-reglas.pcapng`
+- Creada las reglas para permitir el análisis:
+  - Allow to LAN -> DMZ: FTP 21 | SSH 22 | HTTP 80 | ICMP
+  - Block to LAN -> DMZ: * 
+- [Informe completado](informe-sabado.md)
